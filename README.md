@@ -6,6 +6,12 @@ Hostes gratis på **GitHub Pages**. Hvert spil udgives i faste versioner med to 
 - **Dev** – den nyeste udgivelse, til test.
 - **Live (Prod)** – den version alle spiller.
 
+## Link til platformen
+
+```
+https://github.com/FrederikAhlersColumbus/spilplatform
+```
+
 ## Sådan virker det
 
 ```
