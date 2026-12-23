@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T09:25:39.422Z",
+  "updated": "2026-12-23T09:29:01.248Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -239,10 +239,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.1.0",
-        "prod": "0.1.0"
+        "dev": "0.1.1",
+        "prod": "0.1.1"
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "date": "2026-12-23T09:29:00.998Z",
+          "notes": "Tre helte vises rigtigt på telefon: navn, liv og knappen Kort ligger ikke længere oven i hinanden."
+        },
         {
           "version": "0.1.0",
           "date": "2026-12-23T09:23:44.505Z",
