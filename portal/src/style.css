@@ -66,7 +66,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
 .back { color: var(--muted); text-decoration: none; font-weight: 600; }
 .back:hover { color: var(--text); }
 .play {
-  display: inline-block; padding: 12px 28px; border-radius: 10px; text-decoration: none;
+  display: inline-block; margin: 4px 0 16px; padding: 12px 28px; border-radius: 10px; text-decoration: none;
   background: linear-gradient(180deg, #7ad66b, #4fae45); color: #0b1a09; font-weight: 800; font-size: 18px;
   box-shadow: 0 6px 20px rgba(79, 174, 69, 0.35);
 }
@@ -91,7 +91,9 @@ body.playing #top { display: none; }
 .player iframe { flex: 1; border: 0; width: 100%; background: #000; }
 
 @media (max-width: 800px) {
-  .game { grid-template-columns: 1fr; }
+  .game { grid-template-columns: 1fr; gap: 14px; }
+  /* On a phone the button is the first thing under the title, and as wide as a thumb could wish for. */
+  .play { display: block; text-align: center; }
   #top { padding: 10px 16px; gap: 12px; }
   main { padding: 20px 16px 40px; }
 }

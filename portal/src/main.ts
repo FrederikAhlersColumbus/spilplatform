@@ -206,18 +206,19 @@ function gamePage(g: Game) {
         <a class="back" href="#/">← Library</a>
         <h1>${esc(g.title)}</h1>
         <p class="tagline">${esc(g.tagline)}</p>
+        ${g.url || v
+          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Play now</a>`
+          : `<p class="soon-note">${devMode ? `Not published on ${CHANNEL_NAME[ch]} yet.${g.channels[other] ? ` Switch to ${CHANNEL_NAME[other]} to play version ${esc(g.channels[other]!)}.` : ""}` : "Coming soon."}</p>`}
         <p class="by">by <b>${esc(devName(g.developer))}</b></p>
         <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Other")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="rating">${starsHtml(sc.avg, sc.votes.length)}
           ${repo ? `<a class="rate" href="${esc(rateUrl(repo, g.slug, g.title))}" target="_blank" rel="noopener">★ Rate this game</a>` : ""}</div>
         <p class="desc">${esc(g.description)}</p>
         ${g.url
-          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Play now</a>
-             <p class="muted small">A game by a colleague · <a href="${esc(g.url)}" target="_blank" rel="noopener">open in a new window</a></p>`
+          ? `<p class="muted small">A game by a colleague · <a href="${esc(g.url)}" target="_blank" rel="noopener">open in a new window</a></p>`
           : v
-          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Play now</a>
-             <p class="muted">Version ${esc(v)}${devMode ? ` ${channelBadge(ch)}${g.channels[other] && g.channels[other] !== v ? ` · ${CHANNEL_NAME[other]}: ${esc(g.channels[other]!)}` : ""}` : ""}</p>`
-          : `<p class="soon-note">${devMode ? `Not published on ${CHANNEL_NAME[ch]} yet.${g.channels[other] ? ` Switch to ${CHANNEL_NAME[other]} to play version ${esc(g.channels[other]!)}.` : ""}` : "Coming soon."}</p>`}
+          ? `<p class="muted">Version ${esc(v)}${devMode ? ` ${channelBadge(ch)}${g.channels[other] && g.channels[other] !== v ? ` · ${CHANNEL_NAME[other]}: ${esc(g.channels[other]!)}` : ""}` : ""}</p>`
+          : ""}
         <p class="muted small">Your progress is saved in this browser.${devMode && !g.url ? ` ${CHANNEL_NAME.prod} and ${CHANNEL_NAME.dev} keep separate saved games.` : ""}</p>
       </div>
     </section>
