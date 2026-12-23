@@ -22,6 +22,9 @@ interface Game {
   description: string;
   cover?: string;
   tags: string[];
+  /** What it is made to be played on. */
+  devices?: string[];
+  demo?: boolean;
   type?: string;
   developer?: Developer | null;
   channels: Record<Channel, string | null>;
@@ -48,6 +51,10 @@ const fromCommunity = (c: CommunityGame): Game => ({
   slug: c.slug, title: c.title, tagline: c.tagline, description: c.description, cover: c.cover, tags: [], type: c.type,
   developer: c.developer, channels: { prod: "live", dev: "live" }, versions: [], url: c.url, issue: c.issue, date: c.date,
 });
+
+const DEVICE: Record<string, [string, string]> = { mobil: ["📱 Mobil", "Kan spilles på telefon"], pc: ["💻 Pc", "Kan spilles på computer"] };
+/** Demo and the devices a game is made for. */
+const marks = (g: Game) => (g.demo ? `<span class="tag demo">Demo</span>` : "") + (g.devices ?? []).filter((d) => DEVICE[d]).map((d) => `<span class="tag device" title="${DEVICE[d][1]}">${DEVICE[d][0]}</span>`).join("");
 
 // ---- Scores ----------------------------------------------------------------------------------------------
 
@@ -155,7 +162,7 @@ function catalogPage() {
         <p class="by">af ${esc(devName(g.developer))}</p>
         <p>${esc(g.tagline)}</p>
         ${starsHtml(sc.avg, sc.votes.length, true)}
-        <div class="meta"><span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
           <span class="ver">${g.url ? "Kollega" : v ? `v${esc(v)}` : "Kommer snart"}</span></div>
       </div>
     </a>`;
@@ -200,7 +207,7 @@ function gamePage(g: Game) {
         <h1>${esc(g.title)}</h1>
         <p class="tagline">${esc(g.tagline)}</p>
         <p class="by">af <b>${esc(devName(g.developer))}</b></p>
-        <div class="meta"><span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="rating">${starsHtml(sc.avg, sc.votes.length)}
           ${repo ? `<a class="rate" href="${esc(rateUrl(repo, g.slug, g.title))}" target="_blank" rel="noopener">★ Bedøm spillet</a>` : ""}</div>
         <p class="desc">${esc(g.description)}</p>
@@ -436,7 +443,7 @@ async function start() {
   community = await loadCommunity(repo);
   games = [...catalog.games, ...community.games.map(fromCommunity)];
   computeScores();
-  window.addEventListener("hashchange", route);
+  window.addEventListener("hashchange", () => { route(); if (location.hash.startsWith("#/spil/")) scrollTo(0, 0); });
   // A game asks to go back to the menu (its own "Tilbage til menu"): show the game's page again.
   window.addEventListener("message", (e) => {
     const frame = document.getElementById("game-frame") as HTMLIFrameElement | null;

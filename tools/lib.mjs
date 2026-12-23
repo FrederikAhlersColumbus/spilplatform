@@ -33,6 +33,7 @@ export function saveCatalog(catalog) {
 export const gameMeta = (meta) => ({
   title: meta.title, tagline: meta.tagline, description: meta.description, cover: meta.cover, tags: meta.tags ?? [],
   developer: meta.developer ?? null, type: meta.type ?? "Andet",
+  devices: meta.devices ?? [], demo: !!meta.demo,
 });
 
 /** Bring every published game's title, developer, type … up to date with games.config.json (no new version needed). */

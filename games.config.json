@@ -43,6 +43,28 @@
         "Turbaseret",
         "Historie"
       ]
+    },
+    "askedybet": {
+      "path": "../askedybet",
+      "title": "Askedybet",
+      "developer": {
+        "name": "Frederik Ahlers",
+        "github": "FrederikAhlersColumbus"
+      },
+      "type": "Strategi",
+      "tagline": "Bjerget brændte for elleve år siden. I nat ringede klokken igen.",
+      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Tænd de to halfyr, slå Skaktmesteren, og brug den fælles kasse på våben og drikke i bjergbyen Kulhøj. Demoen har én hel mission og et besøg i byen, og missionen kan spilles igen med nyt udstyr.",
+      "cover": "covers/askedybet.jpg",
+      "demo": true,
+      "devices": [
+        "mobil",
+        "pc"
+      ],
+      "tags": [
+        "Turbaseret",
+        "Fantasy",
+        "3D"
+      ]
     }
   }
 }

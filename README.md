@@ -66,7 +66,7 @@ skriver resultatet i `ledger.json` på grenen **`data`** – den eneste kilde, p
   man er logget ind som. Kommentarer giver ingen point. Moderér under Discussions (slet, lås).
 - **Topliste** (`#/topliste`): flest point (summen af stjerner på ens spil), bedste spil (gennemsnit, mindst 3
   stemmer), flest spil. Alle stemmer står åbent på spillets side med link til issuet.
-- Egne spil får `developer` og `type` i `games.config.json`; de opdateres i kataloget ved hver `deploy`.
+- Egne spil får `developer` og `type` i `games.config.json`, og kan mærkes med `"devices": ["mobil", "pc"]` og `"demo": true`; de opdateres i kataloget ved hver `deploy`.
 
 Labels der skal findes i repoet: `bedømmelse`, `nyt-spil`, `godkendt`, `afvist`.
 
