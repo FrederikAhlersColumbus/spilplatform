@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T13:50:12.697Z",
+  "updated": "2026-12-23T14:08:49.390Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -239,10 +239,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.1",
-        "prod": "0.3.1"
+        "dev": "0.3.2",
+        "prod": "0.3.2"
       },
       "versions": [
+        {
+          "version": "0.3.2",
+          "date": "2026-12-23T14:08:47.180Z",
+          "notes": "Når du vælger helte, kan du nu se deres evnetal og alle deres evner."
+        },
         {
           "version": "0.3.1",
           "date": "2026-12-23T13:50:10.477Z",
@@ -296,7 +301,7 @@
     }
   ],
   "platform": {
-    "title": "Spilplatform",
+    "title": "Tinker Arcade",
     "tagline": "Hvem laver det sjoveste spil?",
     "repo": "FrederikAhlersColumbus/spilplatform",
     "giscus": {
