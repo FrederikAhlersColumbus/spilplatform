@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T09:29:01.248Z",
+  "updated": "2026-12-23T11:17:07.996Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -239,10 +239,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.1.1",
-        "prod": "0.1.1"
+        "dev": "0.2.0",
+        "prod": "0.2.0"
       },
       "versions": [
+        {
+          "version": "0.2.0",
+          "date": "2026-12-23T11:16:57.934Z",
+          "notes": "Hele historien: 12 missioner med valg af vej, fire bosser og tre slutninger. Exp og 24 nye evner. Ny øvelse, der lærer dig spillet trin for trin."
+        },
         {
           "version": "0.1.1",
           "date": "2026-12-23T09:29:00.998Z",
@@ -256,7 +261,7 @@
       ],
       "title": "Askedybet",
       "tagline": "Bjerget brændte for elleve år siden. I nat ringede klokken igen.",
-      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Tænd de to halfyr, slå Skaktmesteren, og brug den fælles kasse på våben og drikke i bjergbyen Kulhøj. Demoen har én hel mission og et besøg i byen, og missionen kan spilles igen med nyt udstyr.",
+      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Kulhøj. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin.",
       "cover": "covers/askedybet.jpg",
       "tags": [
         "Turbaseret",
@@ -272,7 +277,7 @@
         "mobil",
         "pc"
       ],
-      "demo": true
+      "demo": false
     }
   ],
   "platform": {

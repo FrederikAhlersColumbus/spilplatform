@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Askedybet</title>
+    <style>html,body{background:#040406;height:100%;margin:0;overflow:hidden}#gate{--load:0;z-index:100;color:#f3e6cf;background:#05070d;font:600 17px/1.4 Georgia,Iowan Old Style,serif;position:fixed;inset:0;overflow:hidden}#gate .still{transition:opacity .7s;position:absolute;inset:0}#gate img{object-fit:cover;width:100%;height:100%;position:absolute;inset:0}#gate .lit{opacity:var(--load);transition:opacity .9s;animation:none}#gate .lit img{animation:2.3s ease-in-out infinite flicker}@keyframes flicker{0%,to{opacity:1}22%{opacity:.88}38%{opacity:.97}61%{opacity:.84}80%{opacity:.95}}#gate .mist{background:radial-gradient(closest-side at 28% 60%,#93a7d833,#0000),radial-gradient(closest-side at 70%,#93a7d82b,#0000);width:220%;height:34%;animation:17s ease-in-out infinite alternate drift;position:absolute;bottom:4%;left:-60%}#gate .mist+.mist{opacity:.7;animation-duration:26s;animation-direction:alternate-reverse;bottom:12%}@keyframes drift{0%{transform:translate(-14%)}to{transform:translate(16%)}}#gate .embers{opacity:var(--load);transition:opacity 1s;position:absolute;inset:0}#gate .embers i{left:calc(var(--x)*1%);opacity:0;width:4px;height:4px;animation:rise calc(var(--t)*1s) calc(var(--d)*-1s) infinite linear;background:#ffb45a;border-radius:50%;position:absolute;bottom:18%;box-shadow:0 0 8px 2px #ff7a20aa}@keyframes rise{0%{opacity:0;transform:none}12%{opacity:.95}70%{opacity:.6}to{opacity:0;transform:translate(34px,-62vh)scale(.4)}}#gate-foot{padding:70px 24px calc(2.6vh + env(safe-area-inset-bottom));text-align:center;text-shadow:0 2px 10px #000;background:linear-gradient(#0000,#05070dd9 58%);transition:opacity .5s;position:absolute;bottom:0;left:0;right:0}#gate-foot h1{letter-spacing:.16em;text-indent:.16em;color:#ffe3b3;margin:0 0 10px;font-size:clamp(34px,4.6vw,60px);font-weight:600;line-height:1.1}#gate-bar{background:#ffffff24;border-radius:4px;width:min(340px,72vw);height:6px;margin:0 auto 9px;overflow:hidden}#gate-bar i{transform-origin:0;height:100%;transform:scaleX(var(--load));background:linear-gradient(90deg,#b8481a,#ffb04a);border-radius:4px;transition:transform .5s;display:block}#gate-foot .btn{font:inherit;color:#ffe2ad;cursor:pointer;background:#3a2412;border:1px solid #d9a552;border-radius:8px;margin-top:14px;padding:10px 22px}#gate-hint{opacity:.75;font-size:14px;font-weight:400}#gate-black{opacity:0;pointer-events:none;background:#000;transition:opacity .4s;position:absolute;inset:0}#gate.live{background:0 0}#gate.live .still,#gate.live .mist,#gate.live .embers,#gate.live #gate-foot{opacity:0}#gate.fade #gate-black{opacity:1;transition:opacity .8s}#gate.black #gate-black{opacity:1}#gate.lift{opacity:0;pointer-events:none;transition:opacity 1s}#gate.failed #gate-bar,#gate.failed #gate-hint{display:none}@media (height<=500px){#gate-foot{padding:34px 20px 8px}#gate-foot h1{margin-bottom:5px;font-size:24px}#gate-bar{height:4px;margin-bottom:5px}#gate-text{font-size:14px;display:inline}#gate-hint{margin-left:10px;font-size:13px;display:inline}}@media (prefers-reduced-motion:reduce){#gate .lit img,#gate .mist,#gate .embers i{animation:none}}</style>
+    <script type="module" crossorigin src="./assets/index-Bc-eU-mT.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-CsIqulVo.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B4zBIVcc.css">
+  </head>
+  <body>
+    <canvas id="scene" tabindex="-1"></canvas>
+    <div id="labels"></div>
+    <div id="ui"></div>
+    <div id="gate" role="progressbar" aria-label="Spillet hentes" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="still"><picture><source media="(orientation: portrait)" srcset="gate/dark-upright.jpg" /><img src="./gate/dark-wide.jpg" alt="" fetchpriority="high" /></picture><div class="lit"><picture><source media="(orientation: portrait)" srcset="gate/lit-upright.jpg" /><img src="./gate/lit-wide.jpg" alt="" /></picture></div></div>
+      <div class="mist"></div><div class="mist"></div><div class="embers"><i style="--x:36;--t:6.9;--d:1.3"></i><i style="--x:56;--t:8.0;--d:1.9"></i><i style="--x:17;--t:5.4;--d:0.2"></i><i style="--x:57;--t:8.5;--d:3.7"></i><i style="--x:13;--t:6.4;--d:6.6"></i><i style="--x:74;--t:7.3;--d:3.5"></i><i style="--x:28;--t:5.6;--d:3.3"></i><i style="--x:33;--t:5.1;--d:8.2"></i><i style="--x:39;--t:6.7;--d:2.4"></i><i style="--x:27;--t:6.9;--d:3.7"></i><i style="--x:86;--t:7.3;--d:1.1"></i><i style="--x:83;--t:7.1;--d:8.5"></i><i style="--x:55;--t:8.2;--d:3.1"></i><i style="--x:28;--t:6.5;--d:6.0"></i><i style="--x:41;--t:5.5;--d:7.0"></i><i style="--x:44;--t:5.0;--d:3.7"></i></div>
+      <div id="gate-foot"><h1>ASKEDYBET</h1><div id="gate-bar"><i></i></div><div id="gate-text">Fyrene tændes ...</div><div id="gate-hint">Tryk på skærmen for lyd</div></div>
+      <div id="gate-black"></div>
+    </div>
+    <script>
+      // If the game itself cannot be fetched, its own error message never comes; so say it here.
+      addEventListener("error", function (e) {
+        var t = e.target;
+        if (!t || (t.tagName !== "SCRIPT" && t.tagName !== "LINK") || !document.getElementById("gate")) return;
+        document.getElementById("gate-text").innerHTML = 'Spillet kunne ikke hentes. Tjek forbindelsen.<br><button class="btn" onclick="location.reload()">Prøv igen</button>';
+      }, true);
+    </script>
+  </body>
+</html>
