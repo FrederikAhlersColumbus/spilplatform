@@ -2,6 +2,7 @@
 // colleagues' games, ratings and the leaderboard. The published games come from catalog.json (kept by the
 // publish/promote tools); colleagues' games and all ratings come from the repository's GitHub issues.
 
+import { keepFresh } from "./fresh";
 import { Community, CommunityGame, Rating, STARS, issueUrl, loadCommunity, rateUrl, submitUrl } from "./github";
 
 type Channel = "prod" | "dev";
@@ -435,11 +436,13 @@ function route() {
 }
 
 async function start() {
+  let listed: string;
   document.querySelectorAll<HTMLButtonElement>("[data-channel]").forEach((b) => (b.onclick = () => setChannel(b.dataset.channel as Channel)));
   (document.querySelector(".channel") as HTMLElement).hidden = !devMode;
   try {
     const res = await fetch("catalog.json", { cache: "no-cache" });
-    catalog = await res.json();
+    listed = await res.text();
+    catalog = JSON.parse(listed);
   } catch {
     app.innerHTML = `<section class="hero"><h1>The game list could not be loaded</h1><p>Try reloading the page.</p></section>`;
     return;
@@ -462,6 +465,7 @@ async function start() {
     location.hash = slug ? `#/spil/${slug}` : "#/";
   });
   setChannel(getChannel());
+  keepFresh(listed);
 }
 
 start();

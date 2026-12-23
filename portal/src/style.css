@@ -167,3 +167,6 @@ nav a.on { color: var(--text); }
 .tag.device { color: #cfe6d6; border-color: #5f8f73; }
 /* A phone: the name and the menu each get a line of their own. */
 @media (max-width: 560px) { #top { flex-wrap: wrap; gap: 4px 14px; padding: 8px 16px; } #top nav { order: 3; width: 100%; justify-content: space-between; gap: 10px; } #top nav a { white-space: nowrap; padding: 4px 0; } }
+
+/* Shown over a game when a newer edition is out. Never in the way of the game's own corners. */
+#newer { position: fixed; left: 50%; top: calc(52px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 20; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #1a1405; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); }
