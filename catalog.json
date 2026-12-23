@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T14:12:53.260Z",
+  "updated": "2026-12-23T14:39:21.164Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -75,13 +75,13 @@
         }
       ],
       "title": "Bondegaarden",
-      "tagline": "Byg din egen bondegård – fra første pløjning til egen by",
-      "description": "Et isometrisk landbrugsspil i ånden fra 90'ernes klassiske simulationer. Ryd jorden, læg marker ud, pløj og så, hold dyr, køb maskiner og byg lader – mens vejret, markedspriserne og banken gør livet svært for dig. Du starter med et gårdlån, og alt markarbejde kræver maskiner, som kører ud fra laden og helst på vej.",
+      "tagline": "Build your own farm, from the first furrow to a town of your own",
+      "description": "An isometric farming game in the spirit of the classic simulations of the 90s. Clear the land, lay out fields, plough and sow, keep animals, buy machines and build barns, while the weather, market prices and the bank make life hard for you. You start with a farm loan, and all field work needs machines, which drive out from the barn and prefer a road. The game is in Danish.",
       "cover": "covers/bondegaarden.svg",
       "tags": [
         "Simulation",
-        "Landbrug",
-        "Strategi"
+        "Farming",
+        "Strategy"
       ],
       "developer": {
         "name": "Frederik Ahlers",
@@ -222,19 +222,19 @@
         }
       ],
       "title": "Kolonien",
-      "tagline": "Grundlæg et nyt land i Den Nye Verden – og gør det frit",
-      "description": "Et turbaseret strategispil i ånden fra Sid Meier's Colonization. Vælg mellem fem nationer – Danmark-Norge, England, Frankrig, Spanien og Nederlandene – hver med sin fordel, og led en ekspedition til Den Nye Verden i år 1600: udforsk kysten, grundlæg kolonier, sæt kolonisterne til at dyrke jorden og arbejde i værkstederne, og handl med Europa. Mød de indfødte folk og lær af dem – eller gør dem vrede. Når frihedsånden er stærk nok, erklærer du uafhængighed og må slå Kongens hær.",
+      "tagline": "Found a new country in the New World, and set it free",
+      "description": "A turn-based strategy game in the spirit of Sid Meier's Colonization. Choose between five nations – Denmark-Norway, England, France, Spain and the Netherlands – each with its own advantage, and lead an expedition to the New World in the year 1600: explore the coast, found colonies, put the colonists to work in the fields and workshops, and trade with Europe. Meet the native peoples and learn from them, or make them angry. When the spirit of freedom is strong enough, you declare independence and must defeat the King's army. The game is in Danish.",
       "cover": "covers/kolonien.svg",
       "tags": [
-        "Strategi",
-        "Turbaseret",
-        "Historie"
+        "Strategy",
+        "Turn-based",
+        "History"
       ],
       "developer": {
         "name": "Frederik Ahlers",
         "github": "FrederikAhlersColumbus"
       },
-      "type": "Strategi",
+      "type": "Strategy",
       "devices": [
         "pc"
       ],
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.2",
-        "prod": "0.3.2"
+        "dev": "0.3.3",
+        "prod": "0.3.3"
       },
       "versions": [
+        {
+          "version": "0.3.3",
+          "date": "2026-12-23T14:39:18.993Z",
+          "notes": "Each hero's page now fits on one screen, with traits and skills side by side."
+        },
         {
           "version": "0.3.2",
           "date": "2026-12-23T14:08:47.180Z",
@@ -284,11 +289,11 @@
         }
       ],
       "title": "Ashdeep",
-      "tagline": "Bjerget brændte for elleve år siden. I nat ringede klokken igen.",
-      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Coalbarrow. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin. Spillet er på engelsk.",
+      "tagline": "Eleven years ago, the mountain burned. Last night, the bell rang again.",
+      "description": "A tactical fantasy game in 3D where the computer controls the darkness. Choose 2 or 3 of four heroes and lead them down into a burnt-out mine. Light makes you stronger, but every torch wakes something in the deep. Choose your way through 12 missions, learn new skills, and spend the shared purse in the mountain town of Coalbarrow. The story has four bosses and three endings. If you are new, the practice cave teaches you the game step by step.",
       "cover": "covers/askedybet.jpg",
       "tags": [
-        "Turbaseret",
+        "Turn-based",
         "Fantasy",
         "3D"
       ],
@@ -296,7 +301,7 @@
         "name": "Frederik Ahlers",
         "github": "FrederikAhlersColumbus"
       },
-      "type": "Strategi",
+      "type": "Strategy",
       "devices": [
         "mobil",
         "pc"
@@ -306,7 +311,7 @@
   ],
   "platform": {
     "title": "Tinker Arcade",
-    "tagline": "Hvem laver det sjoveste spil?",
+    "tagline": "Who can build the most fun game?",
     "repo": "FrederikAhlersColumbus/spilplatform",
     "giscus": {
       "repoId": "R_kgDOV2405Q",
