@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T12:15:20.415Z",
+  "updated": "2026-12-23T13:50:12.697Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -239,10 +239,20 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.2.1",
-        "prod": "0.2.1"
+        "dev": "0.3.1",
+        "prod": "0.3.1"
       },
       "versions": [
+        {
+          "version": "0.3.1",
+          "date": "2026-12-23T13:50:10.477Z",
+          "notes": "Spillet hedder nu Ashdeep og er på engelsk. Nye figurer til Isak og Mira, og Torva og Elian er malet om. Kritiske træffere og splash, evnetal, kister og låste døre, fire sidemissioner, flere tal i byen, musik, lydknap og en regelbog med søgning."
+        },
+        {
+          "version": "0.3.0",
+          "date": "2026-12-23T13:48:57.655Z",
+          "notes": "Hele spillet er nu på engelsk. Nye figurer til Isak og Mira, og Torva og Elian er malet om. Kritiske træffere og splash, evnetal, kister og låste døre, fire sidemissioner, flere tal i byen, musik, lydknap og en regelbog med søgning."
+        },
         {
           "version": "0.2.1",
           "date": "2026-12-23T12:15:15.435Z",
@@ -264,9 +274,9 @@
           "notes": "Første demo: fire helte, hold på 2 eller 3, missionen Det første fyr og bjergbyen Kulhøj. Til mobil og pc."
         }
       ],
-      "title": "Askedybet",
+      "title": "Ashdeep",
       "tagline": "Bjerget brændte for elleve år siden. I nat ringede klokken igen.",
-      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Kulhøj. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin.",
+      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Coalbarrow. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin. Spillet er på engelsk.",
       "cover": "covers/askedybet.jpg",
       "tags": [
         "Turbaseret",
