@@ -46,14 +46,14 @@
     },
     "askedybet": {
       "path": "../askedybet",
-      "title": "Askedybet",
+      "title": "Ashdeep",
       "developer": {
         "name": "Frederik Ahlers",
         "github": "FrederikAhlersColumbus"
       },
       "type": "Strategi",
       "tagline": "Bjerget brændte for elleve år siden. I nat ringede klokken igen.",
-      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Kulhøj. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin.",
+      "description": "Et taktisk fantasyspil i 3D, hvor computeren styrer mørket. Vælg 2 eller 3 af fire helte og led dem ned i en udbrændt mine. Lys gør jer stærkere, men hver fakkel vækker noget i dybet. Vælg jeres vej gennem 12 missioner, lær nye evner, og brug den fælles kasse i bjergbyen Coalbarrow. Historien har fire bosser og tre slutninger. Er du ny, lærer øvelsen dig spillet trin for trin. Spillet er på engelsk.",
       "cover": "covers/askedybet.jpg",
       "devices": [
         "mobil",
