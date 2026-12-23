@@ -84,6 +84,21 @@
       "cover": "https://new-game-nu-red.vercel.app/cover.png",
       "date": "2026-11-22T06:37:52Z",
       "issue": 9
+    },
+    {
+      "slug": "c11",
+      "title": "Nonogrammer",
+      "url": "https://esbenmichelsencolumbus.github.io/nonogrammer/",
+      "developer": {
+        "name": "Esben Michelsen",
+        "github": "EsbenMichelsenColumbus"
+      },
+      "type": "Puslespil",
+      "devices": [],
+      "tagline": "En djævelsk alliance af agenter, sudoku og minestryger stjæler dine vågne timer!",
+      "description": "Et nonogram spil, hvor hints viser dig hvordan du løser næste trin frem for blot at vise dig et næste træk.\n\nLæs mere her: https://en.wikipedia.org/wiki/Nonogram",
+      "date": "2026-11-27T15:02:50Z",
+      "issue": 11
     }
   ]
 }
