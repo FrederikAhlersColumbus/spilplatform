@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite portal",
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "build:portal": "node tools/build-portal.mjs",
     "publish-game": "node tools/publish.mjs",
     "promote": "node tools/promote.mjs",
