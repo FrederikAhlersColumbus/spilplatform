@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T11:17:07.996Z",
+  "updated": "2026-12-23T12:15:20.415Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -239,10 +239,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.2.0",
-        "prod": "0.2.0"
+        "dev": "0.2.1",
+        "prod": "0.2.1"
       },
       "versions": [
+        {
+          "version": "0.2.1",
+          "date": "2026-12-23T12:15:15.435Z",
+          "notes": "Hvert våben har nu egen form og bevægelse, og figuren skifter synligt våben. Skjold, dolk og lyskrystal kan ses. Alle evner har eget ikon og bliver forklaret, før de bruges."
+        },
         {
           "version": "0.2.0",
           "date": "2026-12-23T11:16:57.934Z",
