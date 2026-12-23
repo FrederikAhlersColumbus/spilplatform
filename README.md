@@ -1,93 +1,95 @@
 # Tinker Arcade
 
-Platformen hed før Spilplatform. Repoet, adressen og beskeden `spilplatform:exit` beholder det gamle navn, så links og spil bliver ved med at virke.
+The platform used to be called Spilplatform. The repository, the address and the `spilplatform:exit` message keep the old name, so links and games go on working.
 
-Min egen lille "Steam": et katalog over mine spil, som kan spilles direkte i browseren.
-Hostes gratis på **GitHub Pages**. Hvert spil udgives i faste versioner med to kanaler:
+My own little "Steam": a catalogue of games that can be played right in the browser.
+Hosted for free on **GitHub Pages**. Each game is published in fixed versions with two channels:
 
-- **Dev** – den nyeste udgivelse, til test.
-- **Live (Prod)** – den version alle spiller.
+- **Dev** – the newest release, for testing.
+- **Live (Prod)** – the version everyone plays.
 
-## Sådan virker det
+## How it works
 
 ```
 spilplatform/
-├── games.config.json   ← spillene: titel, beskrivelse, cover, sti til spillets projekt
-├── covers/             ← coverbilleder
-├── portal/             ← platformens hjemmeside (katalog, spilside, afspiller)
+├── games.config.json   ← the games: title, description, cover, path to the game's project
+├── covers/             ← cover images
+├── portal/             ← the platform's website (catalogue, game page, player)
 ├── tools/              ← publish / promote / rollback / deploy
-└── site/               ← det GitHub Pages viser (gh-pages-grenen)
-    ├── catalog.json            ← hvilke versioner findes, og hvad Dev/Live peger på
-    └── games/<spil>/<version>/ ← hver udgivelse, uforanderlig
+└── site/               ← what GitHub Pages shows (the gh-pages branch)
+    ├── catalog.json            ← which versions exist, and what Dev/Live point to
+    └── games/<game>/<version>/ ← every release, never changed
 ```
 
-- En udgivet version ændres **aldrig**. Hæv versionen i spillets `package.json` for hver udgivelse.
-- **Promovering bygger ikke igen**: Live får præcis de filer, du testede på Dev.
-- Besøgende ser kun **Live**. Dev/Live-knappen vises i udviklertilstand: åbn platformen med `?dev` (huskes i browseren, slås fra med `?dev=0`).
-- Dev og Live har **hver deres gemte spil** (spillet får `?channel=dev|prod` og gemmer pr. kanal).
+- A published version **never** changes. Raise the version in the game's `package.json` for every release.
+- **Promoting does not build again**: Live gets exactly the files you tested on Dev.
+- Visitors only see **Live**. The Dev/Live switch shows in developer mode: open the platform with `?dev` (remembered in the browser, turned off with `?dev=0`).
+- Dev and Live have **separate saved games** (the game gets `?channel=dev|prod` and saves per channel).
 
-## Arbejdsgang
+## Workflow
 
-> **Regel:** Claude starter aldrig selv en udgivelse eller deployment (`publish-game`, `promote`, `rollback`,
-> `notes`, `deploy` eller push). Det sker først, når Frederik beder om det. Claude må gerne foreslå det og
-> skrive kommandoerne.
+> **Rule:** Claude never starts a release or deployment on its own (`publish-game`, `promote`, `rollback`,
+> `notes`, `deploy` or push). It only happens when Frederik asks for it. Claude may suggest it and
+> write the commands.
 
 ```bash
-npm run publish-game -- bondegaarden --bump patch --notes "Hvad er nyt"   # hæv version, byg + udgiv til Dev
-npm run preview                                         # se platformen lokalt på http://localhost:4300
-npm run promote -- bondegaarden                              # Dev-versionen går Live
-npm run rollback -- bondegaarden                             # Live tilbage til forrige version
-npm run notes -- bondegaarden --version 0.9.3 --notes "…"  # ret noten på en version
-npm run status                                          # alle spil, versioner og kanaler
-npm run deploy                                          # læg site/ ud på GitHub Pages
+npm run publish-game -- bondegaarden --bump patch --notes "What is new"   # raise the version, build + publish to Dev
+npm run preview                                         # see the platform locally at http://localhost:4300
+npm run promote -- bondegaarden                              # the Dev version goes Live
+npm run rollback -- bondegaarden                             # Live back to the previous version
+npm run notes -- bondegaarden --version 0.9.3 --notes "…"  # correct the note on a version
+npm run status                                          # all games, versions and channels
+npm run deploy                                          # put site/ on GitHub Pages
 ```
 
-## Nyt spil
+## A new game
 
-1. Spillets byg skal bruge relative stier (Vite: `base: "./"`) og have en `version` i `package.json`.
-2. Tilføj det i `games.config.json` (og et cover i `covers/`).
+1. The game's build must use relative paths (Vite: `base: "./"`) and have a `version` in `package.json`.
+2. Add it to `games.config.json` (and a cover in `covers/`).
 3. `npm run publish-game -- <slug>`
 
-Spillet kører i en iframe med `?channel=dev|prod`. Vil spillet have en "Tilbage til menu"-knap, sender det
-`window.parent.postMessage({ type: "spilplatform:exit" }, "*")` – så viser platformen spillets side igen.
+The game runs in an iframe with `?channel=dev|prod`. If the game wants a "Back to menu" button, it sends
+`window.parent.postMessage({ type: "spilplatform:exit" }, "*")`, and the platform shows the game's page again.
 
-## Konkurrencen: kollegers spil, bedømmelser og topliste
+## The competition: colleagues' games, ratings and leaderboard
 
-Ingen server: kolleger bruger GitHub-formularer, en **dommer** (workflowet `konkurrence.yml`) tjekker dem og
-skriver resultatet i `ledger.json` på grenen **`data`** – den eneste kilde, portalen tæller fra.
+No server: colleagues use GitHub forms, a **referee** (the workflow `konkurrence.yml`) checks them and writes
+the result to `ledger.json` on the **`data`** branch – the only source the portal counts from.
 
-- **Bedøm et spil** (formularen `bedoem.yml`, åbnes med "★ Bedøm spillet"): dommeren godkender kun, hvis
-  kontoen er mindst 30 dage gammel og ikke spærret i **`voters.json`**, spillet findes og ikke er ens eget. Stemmen gemmes,
-  som den var ved oprettelsen; issuet lukkes og låses. Rettelser bagefter tæller ikke. Den nyeste stemme pr.
-  person pr. spil gælder. Du (admin) kan stryge en stemme med labelen `afvist` på dens issue.
-- **Tilføj dit spil** (formularen `nyt-spil.yml`): man skal vælge, om spillet er til pc, mobil eller begge, og det vises som mærke. Fra en tilladt konto kommer det **straks** på siden
-  (teksten ved oprettelsen gemmes, issuet låses). Fra andre venter det, til **du** (admin) sætter labelen `godkendt`.
-  Labelen `afvist` tager et spil af siden. Andre, der sætter labelerne, får dem fjernet. Dommeren nævner dig
-  (`@ejeren`) i issuet, så GitHub sender dig en mail. Spillet kører i en sandkasse-ramme.
-- **Kommentarer** pr. spil: giscus (GitHub Discussions, kategorien Announcements). Man skriver som den GitHub-bruger,
-  man er logget ind som. Kommentarer giver ingen point. Moderér under Discussions (slet, lås).
-- **Topliste** (`#/topliste`): flest point (summen af stjerner på ens spil), bedste spil (gennemsnit, mindst 3
-  stemmer), flest spil. Alle stemmer står åbent på spillets side med link til issuet.
-- Egne spil får `developer` og `type` i `games.config.json`, og kan mærkes med `"devices": ["mobil", "pc"]` og `"demo": true`; de opdateres i kataloget ved hver `deploy`.
+- **Rate a game** (the form `bedoem.yml`, opened with "★ Rate this game"): the referee only accepts it if the
+  account is at least 30 days old and not blocked in **`voters.json`**, and the game exists and is not the voter's own.
+  The vote is stored as it was when created; the issue is closed and locked. Later edits do not count. The latest vote
+  per person per game applies. You (admin) can remove a vote with the label `afvist` on its issue.
+- **Add your game** (the form `nyt-spil.yml`): people must choose whether the game is for PC, mobile or both, and it is
+  shown as a tag. From an allowed account it goes on the site **right away** (the text at creation is stored, the issue
+  is locked). From others it waits until **you** (admin) set the label `godkendt`. The label `afvist` takes a game off
+  the site. Anyone else who sets those labels has them removed. The referee mentions you (`@owner`) in the issue,
+  so GitHub sends you a mail. The game runs in a sandboxed frame.
+- Issues made while the forms were in Danish are still understood.
+- **Comments** per game: giscus (GitHub Discussions, the Announcements category). People write as the GitHub user
+  they are logged in as. Comments give no points. Moderate under Discussions (delete, lock).
+- **Leaderboard** (`#/topliste`): most points (the sum of stars on your games), best games (average, at least 3
+  votes), most games. All votes are open on the game's page with a link to the issue.
+- Own games get `developer` and `type` in `games.config.json`, and can be tagged with `"devices": ["mobil", "pc"]` and `"demo": true`; they are updated in the catalogue on every `deploy`.
 
-Labels der skal findes i repoet: `bedømmelse`, `nyt-spil`, `godkendt`, `afvist`.
+Labels that must exist in the repository: `bedømmelse` (rating), `nyt-spil` (new game), `godkendt` (approved), `afvist` (rejected).
 
-### Sikkerhed – det skal holdes
-- **Giv aldrig kolleger skriveadgang til repoet.** Så kan kun du og dommeren skrive `main`, `data` og labels.
-- `voters.json`: `"open": true` = alle med en GitHub-konto på mindst `minAccountAgeDays` dage kan være med.
-  Snyder nogen, så sæt brugernavnet i `"blocked"` og stryg deres stemmer med labelen `afvist`. Sæt `"open": false`
-  for kun at lade navnene i `"voters"` være med.
-- Bliver en stemme snydt ind alligevel, så slet den i `ledger.json` på `data`-grenen – det er hele regnskabet.
-- Kendte grænser: med `open` kan én person med flere gamle konti stemme flere gange – stemmerne er åbne, så det
-  ses, og kontoalderen gør det besværligt; stemmebytte
-  mellem kolleger kan ikke forhindres teknisk – derfor er alle stemmer offentlige.
+### Security – must be kept
+- **Never give colleagues write access to the repository.** Then only you and the referee can write `main`, `data` and labels.
+- `voters.json`: `"open": true` = anyone with a GitHub account at least `minAccountAgeDays` days old can take part.
+  If someone cheats, put the username in `"blocked"` and remove their votes with the label `afvist`. Set `"open": false`
+  to only let the names in `"voters"` take part.
+- If a false vote gets in anyway, delete it in `ledger.json` on the `data` branch – that is the whole record.
+- Known limits: with `open`, one person with several old accounts can vote several times – the votes are open, so it
+  shows, and the account age makes it awkward. Colleagues trading votes can't be prevented technically, which is why
+  all votes are public.
 
-## Første gang (GitHub Pages)
+## First time (GitHub Pages)
 
 ```bash
-git init -b main && git add -A && git commit -m "Spilplatform"
-gh repo create <navn> --public --source . --push
-# site/ bliver gh-pages-grenen:
+git init -b main && git add -A && git commit -m "Tinker Arcade"
+gh repo create <name> --public --source . --push
+# site/ becomes the gh-pages branch:
 mv site site.tmp
 git worktree add --orphan -b gh-pages site
 cp -R site.tmp/. site/ && rm -rf site.tmp

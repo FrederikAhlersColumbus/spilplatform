@@ -1,29 +1,29 @@
-name: Bedøm et spil
-description: Giv et spil 1–5 stjerner. Din seneste bedømmelse af et spil er den, der tæller.
-title: "Bedømmelse"
+name: Rate a game
+description: Give a game 1–5 stars. Your latest rating of a game is the one that counts.
+title: "Rating"
 labels: ["bedømmelse"]
 body:
   - type: input
     id: spil
     attributes:
-      label: Spil
-      description: Udfyldes af spilsiden, når du trykker "Bedøm" – lad det stå.
+      label: Game
+      description: Filled in by the game's page when you press "Rate this game" – leave it as it is.
     validations:
       required: true
   - type: dropdown
     id: stjerner
     attributes:
-      label: Stjerner
+      label: Stars
       options:
-        - "5 – Fantastisk"
-        - "4 – Rigtig godt"
-        - "3 – Godt"
-        - "2 – Nja"
-        - "1 – Ikke for mig"
+        - "5 – Fantastic"
+        - "4 – Really good"
+        - "3 – Good"
+        - "2 – So-so"
+        - "1 – Not for me"
     validations:
       required: true
   - type: textarea
     id: kommentar
     attributes:
-      label: Kommentar
-      description: Hvad var sjovt – og hvad kunne være bedre? (valgfrit, vises på spillets side)
+      label: Comment
+      description: What was fun, and what could be better? (optional, shown on the game's page)

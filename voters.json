@@ -1,5 +1,5 @@
 {
-  "note": "open: true = alle med en GitHub-konto på mindst minAccountAgeDays dage kan bedømme og tilføje spil. open: false = kun brugernavnene i voters. Konti i blocked kan aldrig (store/små bogstaver er ligegyldige).",
+  "note": "open: true = anyone with a GitHub account at least minAccountAgeDays days old can rate and add games. open: false = only the usernames in voters. Accounts in blocked never can (upper and lower case do not matter).",
   "open": true,
   "minAccountAgeDays": 30,
   "voters": [

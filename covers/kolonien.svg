@@ -609,7 +609,7 @@
 <path d="M40,68 L100,58 L100,142 L40,132 L60,100 Z" fill="#cdb380"/><path d="M580,68 L520,58 L520,142 L580,132 L560,100 Z" fill="#cdb380"/>
 </g>
 <text x="310" y="124" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="78" font-weight="700" fill="url(#gold)" stroke="#3a240e" stroke-width="2.5" paint-order="stroke" letter-spacing="2">Kolonien</text>
-<text x="310" y="176" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="24" font-style="italic" fill="#fff6dc" stroke="#3a240e" stroke-width="4" paint-order="stroke" letter-spacing="3">Den Nye Verden · Anno 1600</text>
+<text x="310" y="176" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="24" font-style="italic" fill="#fff6dc" stroke="#3a240e" stroke-width="4" paint-order="stroke" letter-spacing="3">The New World · Anno 1600</text>
 <g opacity="0.9" filter="url(#shadow)"><circle cx="1180" cy="640" r="52" fill="#f3e4c0" stroke="#7a5a2a" stroke-width="3"/>
 <circle cx="1180" cy="640" r="44" fill="none" stroke="#7a5a2a" stroke-width="1"/>
 <polygon points="1180.0,594.0 1171.0,640.0 1180.0,640.0" fill="#3a2414"/>

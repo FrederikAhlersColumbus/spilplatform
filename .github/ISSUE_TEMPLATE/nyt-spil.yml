@@ -1,63 +1,63 @@
-name: Tilføj dit spil
-description: Indsend et spil til konkurrencen. Det kommer på spilsiden med det samme. Guide - https://frederikahlerscolumbus.github.io/spilplatform/#/guide
-title: "Nyt spil: "
+name: Add your game
+description: Submit a game to the competition. It goes on the site right away. Guide - https://frederikahlerscolumbus.github.io/spilplatform/#/guide
+title: "New game: "
 labels: ["nyt-spil"]
 body:
   - type: markdown
     attributes:
       value: |
-        Spillet skal kunne spilles i en browser fra en offentlig adresse, fx GitHub Pages
-        (`https://<dit-brugernavn>.github.io/<repo>/`). Det vises i en ramme på spilsiden.
+        The game must be playable in a browser from a public address, for example GitHub Pages
+        (`https://<your-username>.github.io/<repo>/`). It is shown in a frame on the site.
   - type: input
     id: titel
     attributes:
-      label: Titel
+      label: Title
     validations:
       required: true
   - type: input
     id: udvikler
     attributes:
-      label: Udvikler
-      description: Dit navn, som det skal stå på toplisten.
+      label: Developer
+      description: Your name as it should appear on the leaderboard.
     validations:
       required: true
   - type: input
     id: url
     attributes:
-      label: Adresse
-      description: Hvor spillet kan spilles (https://…).
-      placeholder: https://brugernavn.github.io/mit-spil/
+      label: Address
+      description: Where the game can be played (https://…).
+      placeholder: https://username.github.io/my-game/
     validations:
       required: true
   - type: dropdown
     id: type
     attributes:
       label: Type
-      options: [Strategi, Simulation, Action, Arkade, Puslespil, Eventyr, Sport, Andet]
+      options: [Strategy, Simulation, Action, Arcade, Puzzle, Adventure, Sport, Other]
     validations:
       required: true
   - type: dropdown
     id: enheder
     attributes:
-      label: Spilles på
-      description: Vælg mobil, hvis spillet kan styres med fingre og passer til en telefonskærm. Det vises som mærke på spillet.
-      options: [Pc og mobil, Kun pc, Kun mobil]
+      label: Played on
+      description: Choose mobile if the game can be played with fingers and fits a phone screen. It is shown as a tag on the game.
+      options: [PC and mobile, PC only, Mobile only]
     validations:
       required: true
   - type: input
     id: tagline
     attributes:
-      label: Kort beskrivelse
-      description: Én linje, der vises på kortet.
+      label: Short description
+      description: One line, shown on the card.
     validations:
       required: true
   - type: textarea
     id: beskrivelse
     attributes:
-      label: Beskrivelse
-      description: Hvad går spillet ud på?
+      label: Description
+      description: What is the game about?
   - type: input
     id: cover
     attributes:
-      label: Coverbillede
-      description: Valgfrit – adressen på et billede i 16:9 (https://…).
+      label: Cover image
+      description: Optional – the address of a 16:9 image (https://…).

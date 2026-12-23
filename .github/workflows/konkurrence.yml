@@ -12,7 +12,7 @@
 #
 # Security: the issue text is only ever read as data inside JavaScript (never put into a shell command),
 # the token can do no more than the job needs, and runs are queued one at a time so no write is lost.
-name: Konkurrence
+name: Competition
 on:
   issues:
     types: [opened, labeled]
@@ -47,6 +47,8 @@ jobs:
               }
               return out;
             };
+            // The forms are in English; issues from before that have the Danish names.
+            const pick = (f, en, da) => f[en] ?? f[da];
             const clean = (s, max) => String(s || "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").trim().slice(0, max);
             const httpsUrl = (u) => (/^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/[^\s"'<>]*)?$/.test(u || "") ? u : "");
             const readJson = async (path, ref) => {
@@ -84,48 +86,48 @@ jobs:
             if (context.payload.action === "opened" && labels.includes("bedømmelse")) {
               const login = issue.user.login;
               const f = fields(issue.body);
-              const game = clean(f["Spil"], 60).toLowerCase();
-              const stars = parseInt(f["Stjerner"], 10);
-              const no = (why) => reply(`❌ Bedømmelsen tæller ikke: ${why}`, true);
+              const game = clean(pick(f, "Game", "Spil"), 60).toLowerCase();
+              const stars = parseInt(pick(f, "Stars", "Stjerner"), 10);
+              const no = (why) => reply(`❌ This rating does not count: ${why}`, true);
 
-              if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(game)) return no("brug knappen ★ Bedøm spillet på spilsiden.");
-              if (!onList(login)) return no(`@${login} kan ikke stemme i konkurrencen. Spørg Frederik, hvis det er en fejl.`);
-              if (!(await oldEnough(login))) return no(`GitHub-kontoen skal være mindst ${voters.minAccountAgeDays ?? 30} dage gammel.`);
-              if (!(stars >= 1 && stars <= 5)) return no("vælg 1–5 stjerner.");
+              if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(game)) return no("use the ★ Rate this game button on the site.");
+              if (!onList(login)) return no(`@${login} can't vote in the competition. Ask Frederik if this is a mistake.`);
+              if (!(await oldEnough(login))) return no(`the GitHub account must be at least ${voters.minAccountAgeDays ?? 30} days old.`);
+              if (!(stars >= 1 && stars <= 5)) return no("choose 1–5 stars.");
 
               const cfg = (await readJson("games.config.json", MAIN)).json;
               const own = Object.hasOwn(cfg.games, game) ? cfg.games[game] : null;
               const theirs = ledger.games.find((g) => g.slug === game) ?? null;
-              if (!own && !theirs) return no(`spillet "${game}" findes ikke.`);
+              if (!own && !theirs) return no(`there is no game called "${game}".`);
               const dev = ((own ? own.developer?.github : theirs.developer.github) || "").toLowerCase();
-              if (dev === login.toLowerCase()) return no("man kan ikke bedømme sine egne spil.");
+              if (dev === login.toLowerCase()) return no("you can't rate your own games.");
 
-              ledger.ratings.push({ game, user: login, stars, comment: clean(f["Kommentar"], 600), date: issue.created_at, issue: issue.number });
-              await save(`Bedømmelse #${issue.number}: ${login} → ${game} (${stars})`);
-              return reply(`✅ Tak! ${"★".repeat(stars)} til **${own ? own.title : theirs.title}** er talt med (vises på spilsiden inden for få minutter). Vil du ændre den, så bedøm igen – den nyeste tæller. Rettelser i dette issue tæller ikke.`, true);
+              ledger.ratings.push({ game, user: login, stars, comment: clean(pick(f, "Comment", "Kommentar"), 600), date: issue.created_at, issue: issue.number });
+              await save(`Rating #${issue.number}: ${login} → ${game} (${stars})`);
+              return reply(`✅ Thank you! ${"★".repeat(stars)} for **${own ? own.title : theirs.title}** has been counted and shows on the site within a few minutes. To change it, rate the game again – the latest counts. Edits to this issue do not.`, true);
             }
 
             // ---- A game onto the page (as the issue reads now) -----------------------------------------
-            const devicesOf = (v) => ["mobil", "pc"].filter((d) => (String(v || "").toLowerCase().match(/[a-zæøå]+/g) || []).includes(d));
+            const devicesOf = (v) => ["mobil", "pc"].filter((d) => (String(v || "").toLowerCase().replace(/\bmobile\b/g, "mobil").match(/[a-zæøå]+/g) || []).includes(d));
             // "strict": what it is played on must be told. Issues from before that was asked can still be approved.
             const addGame = async (strict) => {
               const f = fields(issue.body);
-              const url = httpsUrl(f["Adresse"]);
-              const title = clean(f["Titel"], 60);
-              const devices = devicesOf(f["Spilles på"]);
+              const url = httpsUrl(pick(f, "Address", "Adresse"));
+              const title = clean(pick(f, "Title", "Titel"), 60);
+              const devices = devicesOf(pick(f, "Played on", "Spilles på"));
               if (!url || !title || (strict && !devices.length)) return null;
               const slug = `c${issue.number}`;
               ledger.games = ledger.games.filter((g) => g.slug !== slug);
               ledger.games.push({
                 slug, title, url,
-                developer: { name: clean(f["Udvikler"], 60) || issue.user.login, github: issue.user.login },
-                type: clean(f["Type"], 30) || "Andet", devices,
-                tagline: clean(f["Kort beskrivelse"], 140),
-                description: clean(f["Beskrivelse"], 2000),
-                cover: httpsUrl(f["Coverbillede"]) || undefined,
+                developer: { name: clean(pick(f, "Developer", "Udvikler"), 60) || issue.user.login, github: issue.user.login },
+                type: clean(f["Type"], 30) || "Other", devices,
+                tagline: clean(pick(f, "Short description", "Kort beskrivelse"), 140),
+                description: clean(pick(f, "Description", "Beskrivelse"), 2000),
+                cover: httpsUrl(pick(f, "Cover image", "Coverbillede")) || undefined,
                 date: issue.created_at, issue: issue.number,
               });
-              await save(`Spil ${slug} på siden: ${title}`);
+              await save(`Game ${slug} on the site: ${title}`);
               return title;
             };
 
@@ -134,11 +136,11 @@ jobs:
               const login = issue.user.login;
               if (onList(login) && (await oldEnough(login))) {
                 const title = await addGame(true);
-                if (!title) return reply(`⚠️ Spillet kunne ikke komme på siden: titel, en https-adresse og "Spilles på" (pc, mobil eller begge) skal være udfyldt. Indsend det gerne igen.\n\n@${owner_} til orientering.`, true);
-                await reply(`✅ **${title}** er på spilsiden nu – god fornøjelse! Rettelser i dette issue kommer ikke med; indsend en ny version som et nyt issue.\n\n@${owner_} til orientering: et nyt spil er lagt op. Sæt labelen \`afvist\` for at tage det af siden.`, false);
+                if (!title) return reply(`⚠️ The game could not be added: it needs a title, an https address and "Played on" (PC, mobile or both). Please submit it again.\n\n@${owner_}, for your information.`, true);
+                await reply(`✅ **${title}** is on the site now – have fun! Edits to this issue are not picked up; to change the title or text, submit a new issue.\n\n@${owner_}, for your information: a new game has been added. Set the label \`afvist\` (rejected) to take it off the site.`, false);
                 return github.rest.issues.lock({ owner, repo, issue_number: issue.number, lock_reason: "resolved" }).catch(() => {});
               }
-              return reply(`Tak for dit spil! Det kommer på spilsiden, når Frederik har godkendt det.\n\n@${owner_}: et spil fra en, der ikke er på kollegalisten, venter på din godkendelse – sæt labelen \`godkendt\` (eller \`afvist\`).`, false);
+              return reply(`Thank you for your game! It goes on the site once Frederik has approved it.\n\n@${owner_}: a game is waiting for your approval – set the label \`godkendt\` (approved) or \`afvist\` (rejected).`, false);
             }
 
             // ---- An admin's decision: "godkendt" puts a game on, "afvist" takes a game or a rating off --
@@ -156,16 +158,16 @@ jobs:
               const before = ledger.ratings.length;
               ledger.ratings = ledger.ratings.filter((r) => r.issue !== issue.number);
               if (ledger.ratings.length === before) return;
-              await save(`Bedømmelse #${issue.number} strøget`);
-              return github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: "Bedømmelsen er strøget og tæller ikke længere." }).catch(() => {});
+              await save(`Rating #${issue.number} removed`);
+              return github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: "This rating has been removed and no longer counts." }).catch(() => {});
             }
             if (name === "afvist") {
               const slug = `c${issue.number}`;
               ledger.games = ledger.games.filter((g) => g.slug !== slug);
-              await save(`Spil ${slug} taget af siden`);
-              return reply("Spillet er taget af spilsiden.", true);
+              await save(`Game ${slug} taken off the site`);
+              return reply("The game has been taken off the site.", true);
             }
             const title = await addGame();
-            if (!title) return reply("⚠️ Kunne ikke godkendes: titel og en https-adresse skal være udfyldt.", false);
-            await reply(`✅ **${title}** er på spilsiden nu.`, false);
+            if (!title) return reply("⚠️ Could not be approved: the title and an https address are missing.", false);
+            await reply(`✅ **${title}** is on the site now.`, false);
             await github.rest.issues.lock({ owner, repo, issue_number: issue.number, lock_reason: "resolved" }).catch(() => {});

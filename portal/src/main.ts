@@ -52,14 +52,14 @@ const fromCommunity = (c: CommunityGame): Game => ({
   developer: c.developer, channels: { prod: "live", dev: "live" }, versions: [], url: c.url, issue: c.issue, date: c.date,
 });
 
-const DEVICE: Record<string, [string, string]> = { mobil: ["📱 Mobil", "Kan spilles på telefon"], pc: ["💻 Pc", "Kan spilles på computer"] };
+const DEVICE: Record<string, [string, string]> = { mobil: ["📱 Mobile", "Can be played on a phone"], pc: ["💻 PC", "Can be played on a computer"] };
 /** Demo and the devices a game is made for. */
 const marks = (g: Game) => (g.demo ? `<span class="tag demo">Demo</span>` : "") + (g.devices ?? []).filter((d) => DEVICE[d]).map((d) => `<span class="tag device" title="${DEVICE[d][1]}">${DEVICE[d][0]}</span>`).join("");
 
 // ---- Scores ----------------------------------------------------------------------------------------------
 
 const devKey = (d?: Developer | null) => (d?.github || d?.name || "ukendt").toLowerCase();
-const devName = (d?: Developer | null) => d?.name || d?.github || "Ukendt";
+const devName = (d?: Developer | null) => d?.name || d?.github || "Unknown";
 
 interface Score { votes: Rating[]; sum: number; avg: number }
 let scores = new Map<string, Score>();
@@ -85,13 +85,13 @@ const scoreOf = (slug: string): Score => scores.get(slug) ?? { votes: [], sum: 0
 const MIN_VOTES = 3;
 
 function starsHtml(avg: number, n: number, small = false) {
-  if (!n) return `<span class="stars none${small ? " small" : ""}">Ingen bedømmelser endnu</span>`;
+  if (!n) return `<span class="stars none${small ? " small" : ""}">No ratings yet</span>`;
   const full = Math.round(avg);
-  return `<span class="stars${small ? " small" : ""}" title="${avg.toFixed(1)} af ${STARS} – ${n} ${n === 1 ? "bedømmelse" : "bedømmelser"}">${"★".repeat(full)}<i>${"★".repeat(STARS - full)}</i> <b>${avg.toFixed(1)}</b> <span class="muted">(${n})</span></span>`;
+  return `<span class="stars${small ? " small" : ""}" title="${avg.toFixed(1)} of ${STARS} – ${n} ${n === 1 ? "rating" : "ratings"}">${"★".repeat(full)}<i>${"★".repeat(STARS - full)}</i> <b>${avg.toFixed(1)}</b> <span class="muted">(${n})</span></span>`;
 }
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
 /**
  * Developer mode shows the Live/Dev switch. Visitors only ever see Live. Turn it on with ?dev in
@@ -141,13 +141,13 @@ const view = { type: "", dev: "", sort: "best" as "best" | "votes" | "new" | "az
 
 function catalogPage() {
   const ch = getChannel();
-  const types = [...new Set(games.map((g) => g.type || "Andet"))].sort();
+  const types = [...new Set(games.map((g) => g.type || "Other"))].sort();
   const devs = [...new Map(games.map((g) => [devKey(g.developer), devName(g.developer)])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const shown = games
-    .filter((g) => (!view.type || (g.type || "Andet") === view.type) && (!view.dev || devKey(g.developer) === view.dev))
+    .filter((g) => (!view.type || (g.type || "Other") === view.type) && (!view.dev || devKey(g.developer) === view.dev))
     .sort((a, b) => {
       const sa = scoreOf(a.slug), sb = scoreOf(b.slug);
-      if (view.sort === "az") return a.title.localeCompare(b.title, "da");
+      if (view.sort === "az") return a.title.localeCompare(b.title, "en");
       if (view.sort === "votes") return sb.votes.length - sa.votes.length || sb.avg - sa.avg;
       if (view.sort === "new") return newest(b).localeCompare(newest(a));
       return sb.avg - sa.avg || sb.votes.length - sa.votes.length;
@@ -159,32 +159,32 @@ function catalogPage() {
       <div class="cover">${g.cover ? `<img src="${esc(g.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="nocover">${esc(g.title.slice(0, 1))}</span>`}</div>
       <div class="card-body">
         <h3>${esc(g.title)}</h3>
-        <p class="by">af ${esc(devName(g.developer))}</p>
+        <p class="by">by ${esc(devName(g.developer))}</p>
         <p>${esc(g.tagline)}</p>
         ${starsHtml(sc.avg, sc.votes.length, true)}
-        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
-          <span class="ver">${g.url ? "Kollega" : v ? `v${esc(v)}` : "Kommer snart"}</span></div>
+        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Other")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}
+          <span class="ver">${g.url ? "Colleague" : v ? `v${esc(v)}` : "Coming soon"}</span></div>
       </div>
     </a>`;
   });
   const repo = catalog.platform?.repo;
   app.innerHTML = `
     <section class="hero">
-      <h1>${esc(catalog.platform?.tagline ?? "Bibliotek")}</h1>
-      <p>${games.length} spil fra ${devs.length} ${devs.length === 1 ? "udvikler" : "udviklere"} · Spil dem, giv dem stjerner – og byg selv det næste.
-        ${ch === "dev" ? " Du ser <b>Dev</b>-kanalen." : ""}</p>
-      ${community.error ? `<p class="warn">Bedømmelserne kunne ikke hentes fra GitHub lige nu (${esc(community.error)}). Prøv igen om lidt.</p>` : ""}
+      <h1>${esc(catalog.platform?.tagline ?? "Library")}</h1>
+      <p>${games.length} games from ${devs.length} ${devs.length === 1 ? "developer" : "developers"} · Play them, give them stars – and build the next one yourself.
+        ${ch === "dev" ? " You are on the <b>Dev</b> channel." : ""}</p>
+      ${community.error ? `<p class="warn">The ratings could not be fetched from GitHub right now (${esc(community.error)}). Try again in a moment.</p>` : ""}
     </section>
     <section class="filters">
-      <div class="chips"><button data-type="" class="${view.type ? "" : "on"}">Alle</button>${types.map((t) => `<button data-type="${esc(t)}" class="${view.type === t ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
+      <div class="chips"><button data-type="" class="${view.type ? "" : "on"}">All</button>${types.map((t) => `<button data-type="${esc(t)}" class="${view.type === t ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
       <span class="spacer"></span>
-      <label>Udvikler <select data-dev><option value="">Alle</option>${devs.map(([k, n]) => `<option value="${esc(k)}" ${view.dev === k ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
-      <label>Sortér <select data-sort>
-        ${([["best", "Bedst bedømt"], ["votes", "Flest bedømmelser"], ["new", "Nyeste"], ["az", "A–Å"]] as const).map(([k, n]) => `<option value="${k}" ${view.sort === k ? "selected" : ""}>${n}</option>`).join("")}
+      <label>Developer <select data-dev><option value="">All</option>${devs.map(([k, n]) => `<option value="${esc(k)}" ${view.dev === k ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+      <label>Sort <select data-sort>
+        ${([["best", "Top rated"], ["votes", "Most ratings"], ["new", "Newest"], ["az", "A–Z"]] as const).map(([k, n]) => `<option value="${k}" ${view.sort === k ? "selected" : ""}>${n}</option>`).join("")}
       </select></label>
     </section>
-    <section class="grid">${cards.join("") || `<p class="empty">Ingen spil passer til filtret.</p>`}
-      ${repo ? `<a class="card add" href="#/guide"><div class="add-body"><span>＋</span><b>Tilføj dit spil</b><p>Indsend det på GitHub – så er du med i konkurrencen.</p></div></a>` : ""}
+    <section class="grid">${cards.join("") || `<p class="empty">No games match the filter.</p>`}
+      ${repo ? `<a class="card add" href="#/guide"><div class="add-body"><span>＋</span><b>Add your game</b><p>Submit it on GitHub and join the competition.</p></div></a>` : ""}
     </section>`;
   app.querySelectorAll<HTMLButtonElement>("[data-type]").forEach((b) => (b.onclick = () => ((view.type = b.dataset.type!), catalogPage())));
   app.querySelector<HTMLSelectElement>("[data-dev]")!.onchange = (e) => ((view.dev = (e.target as HTMLSelectElement).value), catalogPage());
@@ -203,26 +203,26 @@ function gamePage(g: Game) {
     <section class="game">
       <div class="game-cover">${g.cover ? `<img src="${esc(g.cover)}" alt="${esc(g.title)}">` : ""}</div>
       <div class="game-info">
-        <a class="back" href="#/">← Bibliotek</a>
+        <a class="back" href="#/">← Library</a>
         <h1>${esc(g.title)}</h1>
         <p class="tagline">${esc(g.tagline)}</p>
-        <p class="by">af <b>${esc(devName(g.developer))}</b></p>
-        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Andet")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <p class="by">by <b>${esc(devName(g.developer))}</b></p>
+        <div class="meta">${marks(g)}<span class="tag type">${esc(g.type || "Other")}</span>${g.tags.filter((t) => t !== g.type).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
         <div class="rating">${starsHtml(sc.avg, sc.votes.length)}
-          ${repo ? `<a class="rate" href="${esc(rateUrl(repo, g.slug, g.title))}" target="_blank" rel="noopener">★ Bedøm spillet</a>` : ""}</div>
+          ${repo ? `<a class="rate" href="${esc(rateUrl(repo, g.slug, g.title))}" target="_blank" rel="noopener">★ Rate this game</a>` : ""}</div>
         <p class="desc">${esc(g.description)}</p>
         ${g.url
-          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Spil nu</a>
-             <p class="muted small">Et spil fra en kollega · <a href="${esc(g.url)}" target="_blank" rel="noopener">åbn i nyt vindue</a></p>`
+          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Play now</a>
+             <p class="muted small">A game by a colleague · <a href="${esc(g.url)}" target="_blank" rel="noopener">open in a new window</a></p>`
           : v
-          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Spil nu</a>
+          ? `<a class="play" href="#/spil/${g.slug}/spil">▶ Play now</a>
              <p class="muted">Version ${esc(v)}${devMode ? ` ${channelBadge(ch)}${g.channels[other] && g.channels[other] !== v ? ` · ${CHANNEL_NAME[other]}: ${esc(g.channels[other]!)}` : ""}` : ""}</p>`
-          : `<p class="soon-note">${devMode ? `Ikke udgivet på ${CHANNEL_NAME[ch]} endnu.${g.channels[other] ? ` Skift til ${CHANNEL_NAME[other]} for at spille version ${esc(g.channels[other]!)}.` : ""}` : "Kommer snart."}</p>`}
-        <p class="muted small">Dit spil gemmes i browseren.${devMode && !g.url ? ` ${CHANNEL_NAME.prod} og ${CHANNEL_NAME.dev} har hver deres gemte spil.` : ""}</p>
+          : `<p class="soon-note">${devMode ? `Not published on ${CHANNEL_NAME[ch]} yet.${g.channels[other] ? ` Switch to ${CHANNEL_NAME[other]} to play version ${esc(g.channels[other]!)}.` : ""}` : "Coming soon."}</p>`}
+        <p class="muted small">Your progress is saved in this browser.${devMode && !g.url ? ` ${CHANNEL_NAME.prod} and ${CHANNEL_NAME.dev} keep separate saved games.` : ""}</p>
       </div>
     </section>
     ${reviewsHtml(sc)}
-    <section class="discussion"><h2>Kommentarer</h2><div id="giscus"></div></section>`;
+    <section class="discussion"><h2>Comments</h2><div id="giscus"></div></section>`;
   mountComments(g);
 }
 
@@ -235,7 +235,7 @@ function mountComments(g: Game) {
   const cfg = catalog.platform?.giscus;
   const repo = catalog.platform?.repo;
   if (!repo || !cfg?.repoId || !cfg.categoryId) {
-    box.innerHTML = `<p class="muted">Kommentarsporet bliver slået til snart.</p>`;
+    box.innerHTML = `<p class="muted">Comments will be turned on soon.</p>`;
     return;
   }
   const s = document.createElement("script");
@@ -244,8 +244,8 @@ function mountComments(g: Game) {
   s.crossOrigin = "anonymous";
   const attrs: Record<string, string> = {
     repo, "repo-id": cfg.repoId, category: cfg.category, "category-id": cfg.categoryId,
-    mapping: "specific", term: `Kommentarer: ${g.slug}`, strict: "1", "reactions-enabled": "1",
-    "emit-metadata": "0", "input-position": "top", theme: "dark_dimmed", lang: "da", loading: "lazy",
+    mapping: "specific", /* the old name: it finds the threads people already wrote in */ term: `Kommentarer: ${g.slug}`, strict: "1", "reactions-enabled": "1",
+    "emit-metadata": "0", "input-position": "top", theme: "dark_dimmed", lang: "en", loading: "lazy",
   };
   for (const [k, v] of Object.entries(attrs)) s.setAttribute(`data-${k}`, v);
   box.append(s);
@@ -259,12 +259,12 @@ function reviewsHtml(sc: Score) {
   const all = [...sc.votes].sort((a, b) => b.stars - a.stars || a.user.localeCompare(b.user));
   const link = (r: Rating) => (repo && r.issue ? `href="${esc(issueUrl(repo, r.issue))}" target="_blank" rel="noopener"` : "");
   return `<section class="reviews">
-    ${said.length ? `<h2>Det siger kollegerne</h2>
+    ${said.length ? `<h2>What colleagues say</h2>
     ${said.slice(0, 20).map((r) => `<div class="review"><div class="review-head">${"★".repeat(r.stars)}<i>${"★".repeat(STARS - r.stars)}</i>
       <b>${esc(r.user)}</b><span class="muted small">${fmtDate(r.date)}</span></div><p>${esc(r.comment)}</p></div>`).join("")}` : ""}
-    <h3>Alle stemmer (${all.length})</h3>
+    <h3>All votes (${all.length})</h3>
     <p class="voters">${all.map((r) => `<a ${link(r)}>${esc(r.user)} <span>${"★".repeat(r.stars)}</span></a>`).join("")}</p>
-    <p class="muted small">Alle stemmer er åbne: hver bedømmelse kan ses som et issue på GitHub. Kun godkendte kolleger kan stemme, én stemme pr. spil (den nyeste), og aldrig på egne spil.</p>
+    <p class="muted small">All votes are open: every rating can be seen as an issue on GitHub. Each person has one vote per game (the latest counts), and never on their own games.</p>
   </section>`;
 }
 
@@ -279,9 +279,9 @@ function playPage(g: Game) {
     <div class="player">
       <div class="player-bar">
         <a class="back" href="#/spil/${g.slug}">← ${esc(g.title)}</a>
-        ${g.url ? `<span class="muted">af ${esc(devName(g.developer))}</span>` : `<span class="muted">v${esc(v)}</span>${channelBadge(ch)}`}
+        ${g.url ? `<span class="muted">by ${esc(devName(g.developer))}</span>` : `<span class="muted">v${esc(v)}</span>${channelBadge(ch)}`}
         <span class="spacer"></span>
-        <button id="fullscreen" title="Fuld skærm">⛶ Fuld skærm</button>
+        <button id="fullscreen" title="Full screen">⛶ Full screen</button>
       </div>
       <iframe id="game-frame" src="${esc(src)}" title="${esc(g.title)}" allow="fullscreen; autoplay"
         ${g.url ? `sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"` : ""}></iframe>
@@ -311,78 +311,78 @@ function leaderboardPage() {
   const medal = (i: number) => (i < 3 ? ["🥇", "🥈", "🥉"][i] : `${i + 1}.`);
   const filter = (k: string) => `#/?udvikler=${encodeURIComponent(k)}`;
   app.innerHTML = `
-    <section class="hero"><h1>Topliste</h1>
-      <p>Point er alle de stjerner, ens spil har fået af andre. Hver person tæller én gang pr. spil (den nyeste bedømmelse), og man kan ikke bedømme sine egne spil.</p>
-      ${community.error ? `<p class="warn">Bedømmelserne kunne ikke hentes fra GitHub lige nu – toplisten er tom indtil da.</p>` : ""}</section>
+    <section class="hero"><h1>Leaderboard</h1>
+      <p>Points are all the stars your games have received from others. Each person counts once per game (the latest rating), and you can't rate your own games.</p>
+      ${community.error ? `<p class="warn">The ratings could not be fetched from GitHub right now – the leaderboard is empty until then.</p>` : ""}</section>
     <section class="boards">
-      <div class="board"><h2>Flest point</h2>
+      <div class="board"><h2>Most points</h2>
         <table>${byPoints.map((d, i) => `<tr><td class="rank">${medal(i)}</td><td><a href="${filter(devKey(d.games[0].developer))}">${esc(d.name)}</a></td>
-          <td class="num"><b>${d.points}</b> point</td><td class="num muted">${d.votes} ${d.votes === 1 ? "stemme" : "stemmer"}</td></tr>`).join("")}</table></div>
-      <div class="board"><h2>Bedste spil</h2>
+          <td class="num"><b>${d.points}</b> points</td><td class="num muted">${d.votes} ${d.votes === 1 ? "vote" : "votes"}</td></tr>`).join("")}</table></div>
+      <div class="board"><h2>Best games</h2>
         ${ranked.length ? `<table>${ranked.map(({ g, sc }, i) => `<tr><td class="rank">${medal(i)}</td><td><a href="#/spil/${g.slug}">${esc(g.title)}</a><div class="muted small">${esc(devName(g.developer))}</div></td>
-          <td class="num">${starsHtml(sc.avg, sc.votes.length, true)}</td></tr>`).join("")}</table>` : `<p class="muted">Endnu intet spil med ${MIN_VOTES} bedømmelser.</p>`}
-        ${waiting.length ? `<p class="muted small">Mangler stemmer (under ${MIN_VOTES}): ${waiting.map((g) => `<a href="#/spil/${g.slug}">${esc(g.title)}</a> (${scoreOf(g.slug).votes.length})`).join(", ")}</p>` : ""}</div>
-      <div class="board"><h2>Flest spil</h2>
+          <td class="num">${starsHtml(sc.avg, sc.votes.length, true)}</td></tr>`).join("")}</table>` : `<p class="muted">No game has ${MIN_VOTES} ratings yet.</p>`}
+        ${waiting.length ? `<p class="muted small">Needs more votes (under ${MIN_VOTES}): ${waiting.map((g) => `<a href="#/spil/${g.slug}">${esc(g.title)}</a> (${scoreOf(g.slug).votes.length})`).join(", ")}</p>` : ""}</div>
+      <div class="board"><h2>Most games</h2>
         <table>${byGames.map((d, i) => `<tr><td class="rank">${medal(i)}</td><td><a href="${filter(devKey(d.games[0].developer))}">${esc(d.name)}</a>
-          <div class="muted small">${d.games.map((g) => esc(g.title)).join(", ")}</div></td><td class="num"><b>${d.games.length}</b> spil</td></tr>`).join("")}</table></div>
+          <div class="muted small">${d.games.map((g) => esc(g.title)).join(", ")}</div></td><td class="num"><b>${d.games.length}</b> ${d.games.length === 1 ? "game" : "games"}</td></tr>`).join("")}</table></div>
     </section>`;
 }
 
 function notFound() {
-  app.innerHTML = `<section class="hero"><h1>Ikke fundet</h1><p><a href="#/">Tilbage til biblioteket</a></p></section>`;
+  app.innerHTML = `<section class="hero"><h1>Not found</h1><p><a href="#/">Back to the library</a></p></section>`;
 }
 
 function guidePage() {
   const repo = catalog.platform?.repo;
   const form = repo ? submitUrl(repo) : "";
   app.innerHTML = `
-    <section class="hero"><h1>Sådan tilføjer du dit spil</h1>
-      <p>Dit spil kommer på spilsiden med det samme og er med i konkurrencen om flest point. Det tager 5 minutter, når spillet ligger online.</p></section>
+    <section class="hero"><h1>How to add your game</h1>
+      <p>Your game goes on the site right away and joins the race for the most points. It takes 5 minutes once the game is online.</p></section>
     <section class="guide">
-      <div class="step"><span class="n">1</span><div><h2>Det skal du have</h2>
+      <div class="step"><span class="n">1</span><div><h2>What you need</h2>
         <ul>
-          <li><b>En GitHub-konto, der er mindst 30 dage gammel.</b> Indsendelsen sker som et issue på GitHub, så toplisten ved, hvem der har lavet spillet.</li>
-          <li><b>Et spil, der kører i browseren</b> – HTML/JavaScript, fx lavet med Claude. Ingen installation, intet login.</li>
-          <li><b>En offentlig adresse, der starter med <code>https://</code>.</b> Spillet ligger hos dig, ikke på spilsiden.</li>
+          <li><b>A GitHub account that is at least 30 days old.</b> You submit through a GitHub issue, so the leaderboard knows who made the game.</li>
+          <li><b>A game that runs in the browser</b> – HTML/JavaScript, for example made with Claude. No installation, no login.</li>
+          <li><b>A public address that starts with <code>https://</code>.</b> The game stays with you, not on this site.</li>
         </ul></div></div>
-      <div class="step"><span class="n">2</span><div><h2>Læg spillet online</h2>
-        <p>Har du ikke et sted? GitHub Pages er gratis:</p>
+      <div class="step"><span class="n">2</span><div><h2>Put the game online</h2>
+        <p>Nowhere to put it? GitHub Pages is free:</p>
         <ol>
-          <li>Lav et <b>offentligt</b> repository på GitHub og læg spillets filer i det (<code>index.html</code> i roden).</li>
-          <li>Gå til <b>Settings → Pages</b>, vælg grenen <code>main</code> og mappen <code>/ (root)</code>, og gem.</li>
-          <li>Efter et minut ligger spillet på <code>https://dit-brugernavn.github.io/repo-navn/</code>.</li>
+          <li>Create a <b>public</b> repository on GitHub and add the game's files (<code>index.html</code> at the root).</li>
+          <li>Go to <b>Settings → Pages</b>, choose the branch <code>main</code> and the folder <code>/ (root)</code>, and save.</li>
+          <li>After a minute the game is at <code>https://your-username.github.io/repo-name/</code>.</li>
         </ol>
-        <p class="muted">Netlify, Vercel og lignende virker også. Brug relative stier (<code>./spil.js</code>, ikke <code>/spil.js</code>), så filerne findes under undermappen.</p></div></div>
-      <div class="step"><span class="n">3</span><div><h2>Tjek, at det kan spilles herinde</h2>
-        <p>Spilsiden viser dit spil i en ramme (en <i>iframe</i>) i en sandkasse. Det betyder:</p>
+        <p class="muted">Netlify, Vercel and the like work too. Use relative paths (<code>./game.js</code>, not <code>/game.js</code>), so the files are found inside the subfolder.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h2>Check that it can be played here</h2>
+        <p>The site shows your game in a sandboxed frame (an <i>iframe</i>). That means:</p>
         <ul>
-          <li>Siden må <b>ikke</b> nægte at blive vist i en ramme (<code>X-Frame-Options</code> eller <code>frame-ancestors</code>). GitHub Pages er i orden.</li>
-          <li>Scripts, gemte spil (<code>localStorage</code>), lyd, fuld skærm, musefangst, formularer og popup-vinduer virker.</li>
-          <li>Downloads og at skifte hele browserfanen til en anden side virker ikke.</li>
-          <li>Spillet skal kunne starte uden login og fylde vinduet – det får hele skærmen under menulinjen.</li>
+          <li>The page must <b>not</b> refuse to be shown in a frame (<code>X-Frame-Options</code> or <code>frame-ancestors</code>). GitHub Pages is fine.</li>
+          <li>Scripts, saved games (<code>localStorage</code>), sound, full screen, mouse capture, forms and pop-ups work.</li>
+          <li>Downloads and sending the whole browser tab to another page do not work.</li>
+          <li>The game must start without a login and fill the window – it gets the whole screen below the menu bar.</li>
         </ul>
-        <p class="muted">Valgfrit: en "Tilbage til menu"-knap kan sende <code>window.parent.postMessage({ type: "spilplatform:exit" }, "*")</code>, så kommer spilleren tilbage til spillets side.</p></div></div>
-      <div class="step"><span class="n">4</span><div><h2>Udfyld formularen</h2>
+        <p class="muted">Optional: a "Back to menu" button can send <code>window.parent.postMessage({ type: "spilplatform:exit" }, "*")</code>, and the player returns to the game's page.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h2>Fill in the form</h2>
         <table class="fields">
-          <tr><td>Titel</td><td>Spillets navn, højst 60 tegn.</td></tr>
-          <tr><td>Udvikler</td><td>Dit navn, som det skal stå på toplisten. Point går til din GitHub-konto.</td></tr>
-          <tr><td>Adresse</td><td>Spillets <code>https://</code>-adresse fra trin 2.</td></tr>
-          <tr><td>Type</td><td>Strategi, Simulation, Action, Arkade, Puslespil, Eventyr, Sport eller Andet – bruges til filtrene.</td></tr>
-          <tr><td>Spilles på</td><td>Pc, mobil eller begge – skal vælges og vises som mærke på spillet. Vælg kun mobil, hvis spillet kan styres med fingre og passer til en telefonskærm. Prøv det på din egen telefon først.</td></tr>
-          <tr><td>Kort beskrivelse</td><td>Én linje til kortet i biblioteket, højst 140 tegn.</td></tr>
-          <tr><td>Beskrivelse</td><td>Hvad går spillet ud på, og hvordan styrer man det? Højst 2000 tegn.</td></tr>
-          <tr><td>Coverbillede</td><td>Valgfrit: <code>https://</code>-adresse på et billede i 16:9, fx 1280×720. Læg det samme sted som spillet.</td></tr>
+          <tr><td>Title</td><td>The game's name, at most 60 characters.</td></tr>
+          <tr><td>Developer</td><td>Your name as it should appear on the leaderboard. Points go to your GitHub account.</td></tr>
+          <tr><td>Address</td><td>The game's <code>https://</code> address from step 2.</td></tr>
+          <tr><td>Type</td><td>Strategy, Simulation, Action, Arcade, Puzzle, Adventure, Sport or Other – used for the filters.</td></tr>
+          <tr><td>Played on</td><td>PC, mobile or both – required, and shown as a tag on the game. Only choose mobile if the game can be played with fingers and fits a phone screen. Try it on your own phone first.</td></tr>
+          <tr><td>Short description</td><td>One line for the card in the library, at most 140 characters.</td></tr>
+          <tr><td>Description</td><td>What is the game about, and how do you control it? At most 2000 characters.</td></tr>
+          <tr><td>Cover image</td><td>Optional: the <code>https://</code> address of a 16:9 image, for example 1280×720. Keep it in the same place as the game.</td></tr>
         </table>
-        ${form ? `<p><a class="btn" href="${esc(form)}" target="_blank" rel="noopener">Åbn formularen på GitHub</a></p>` : ""}</div></div>
-      <div class="step"><span class="n">5</span><div><h2>Når du har trykket "Submit new issue"</h2>
+        ${form ? `<p><a class="btn" href="${esc(form)}" target="_blank" rel="noopener">Open the form on GitHub</a></p>` : ""}</div></div>
+      <div class="step"><span class="n">5</span><div><h2>After you press "Submit new issue"</h2>
         <ul>
-          <li>Inden for et minut svarer dommeren i issuet med ✅, og spillet står i biblioteket. Svarer den ⚠️, mangler titel, adresse eller valget af pc og mobil – indsend igen.</li>
-          <li><b>Opdatér spillet ved at opdatere det på din adresse.</b> Spilsiden viser altid den nyeste version, og dine stemmer bliver.</li>
-          <li>Rettelser i issuet bagefter tæller ikke. Skal titel eller tekst ændres, så indsend et nyt issue – men så starter det forfra uden stemmer, så skriv til Frederik i stedet, hvis det bare er en tekst.</li>
-          <li>Frederik får besked om alle nye spil og kan tage et spil af siden.</li>
+          <li>Within a minute the referee answers in the issue with ✅, and the game is in the library. If it answers ⚠️, the title, the address or the choice of PC and mobile is missing – submit it again.</li>
+          <li><b>Update the game by updating it at your own address.</b> The site always shows the latest version, and you keep your votes.</li>
+          <li>Later edits to the issue do not count. To change the title or text you can submit a new issue, but it starts again without votes. If it is only a text, write to Frederik instead.</li>
+          <li>Frederik is told about every new game and can take a game off the site.</li>
         </ul></div></div>
-      <div class="step"><span class="n">★</span><div><h2>Konkurrencen</h2>
-        <p>Kolleger giver 1–5 stjerner med "★ Bedøm spillet" på spillets side. Man kan ikke bedømme sine egne spil, og kun den nyeste stemme pr. person tæller. Alle stemmer er offentlige. Se stillingen på <a href="#/topliste">toplisten</a>.</p></div></div>
+      <div class="step"><span class="n">★</span><div><h2>The competition</h2>
+        <p>Colleagues give 1–5 stars with "★ Rate this game" on the game's page. You can't rate your own games, and only each person's latest vote counts. All votes are public. See the standings on the <a href="#/topliste">leaderboard</a>.</p></div></div>
     </section>`;
 }
 
@@ -432,7 +432,7 @@ async function start() {
     const res = await fetch("catalog.json", { cache: "no-cache" });
     catalog = await res.json();
   } catch {
-    app.innerHTML = `<section class="hero"><h1>Kataloget kunne ikke hentes</h1><p>Prøv at genindlæse siden.</p></section>`;
+    app.innerHTML = `<section class="hero"><h1>The game list could not be loaded</h1><p>Try reloading the page.</p></section>`;
     return;
   }
   if (catalog.platform) {
@@ -445,7 +445,7 @@ async function start() {
   games = [...catalog.games, ...community.games.map(fromCommunity)];
   computeScores();
   window.addEventListener("hashchange", () => { route(); if (location.hash.startsWith("#/spil/")) scrollTo(0, 0); });
-  // A game asks to go back to the menu (its own "Tilbage til menu"): show the game's page again.
+  // A game asks to go back to the menu (its own "Back to menu"): show the game's page again.
   window.addEventListener("message", (e) => {
     const frame = document.getElementById("game-frame") as HTMLIFrameElement | null;
     if (!frame || e.source !== frame.contentWindow || e.data?.type !== "spilplatform:exit") return;

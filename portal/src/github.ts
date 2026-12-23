@@ -44,6 +44,10 @@ const https = (u: unknown) => (typeof u === "string" && /^https:\/\/[A-Za-z0-9.-
 const str = (u: unknown, max: number) => (typeof u === "string" ? u.slice(0, max) : "");
 const slugOk = (u: unknown): u is string => typeof u === "string" && /^[a-z0-9][a-z0-9-]{0,40}$/.test(u);
 
+/** Games submitted while the form was in Danish keep their type, in English. */
+const TYPES: Record<string, string> = { Strategi: "Strategy", Arkade: "Arcade", Puslespil: "Puzzle", Eventyr: "Adventure", Andet: "Other" };
+const typeName = (t: string) => TYPES[t] ?? (t || "Other");
+
 /** Keep only well-formed entries, whatever the file holds. */
 function sanitize(raw: unknown): Community {
   const r = (raw ?? {}) as { ratings?: unknown[]; games?: unknown[] };
@@ -59,7 +63,7 @@ function sanitize(raw: unknown): Community {
     const url = https(v.url);
     if (!slugOk(v.slug) || !url || typeof v.title !== "string" || typeof dev.github !== "string") return [];
     return [{
-      slug: v.slug, title: str(v.title, 60), url, type: str(v.type, 30) || "Andet",
+      slug: v.slug, title: str(v.title, 60), url, type: typeName(str(v.type, 30)),
       developer: { name: str(dev.name, 60) || dev.github, github: str(dev.github, 39) },
       devices: (Array.isArray(v.devices) ? v.devices : []).filter((d) => d === "mobil" || d === "pc"),
       tagline: str(v.tagline, 140), description: str(v.description, 2000), cover: https(v.cover) || undefined,
@@ -79,7 +83,7 @@ export async function loadCommunity(repo: string | undefined): Promise<Community
   }
   try {
     const res = await fetch(`https://raw.githubusercontent.com/${repo}/data/ledger.json?t=${Math.floor(Date.now() / CACHE_MS)}`, { cache: "no-cache" });
-    if (!res.ok) throw new Error(`GitHub svarede ${res.status}`);
+    if (!res.ok) throw new Error(`GitHub answered ${res.status}`);
     const data = await res.json();
     try {
       sessionStorage.setItem(CACHE_KEY, JSON.stringify({ repo, at: Date.now(), data }));
@@ -94,6 +98,6 @@ export async function loadCommunity(repo: string | undefined): Promise<Community
 
 /** Links that open the issue forms, filled in for this game. */
 export const rateUrl = (repo: string, slug: string, title: string) =>
-  `https://github.com/${repo}/issues/new?template=bedoem.yml&spil=${encodeURIComponent(slug)}&title=${encodeURIComponent(`Bedømmelse: ${title}`)}`;
+  `https://github.com/${repo}/issues/new?template=bedoem.yml&spil=${encodeURIComponent(slug)}&title=${encodeURIComponent(`Rating: ${title}`)}`;
 export const submitUrl = (repo: string) => `https://github.com/${repo}/issues/new?template=nyt-spil.yml`;
 export const issueUrl = (repo: string, n: number) => `https://github.com/${repo}/issues/${n}`;
