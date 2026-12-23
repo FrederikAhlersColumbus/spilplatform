@@ -106,17 +106,20 @@ jobs:
             }
 
             // ---- A game onto the page (as the issue reads now) -----------------------------------------
-            const addGame = async () => {
+            const devicesOf = (v) => ["mobil", "pc"].filter((d) => (String(v || "").toLowerCase().match(/[a-zæøå]+/g) || []).includes(d));
+            // "strict": what it is played on must be told. Issues from before that was asked can still be approved.
+            const addGame = async (strict) => {
               const f = fields(issue.body);
               const url = httpsUrl(f["Adresse"]);
               const title = clean(f["Titel"], 60);
-              if (!url || !title) return null;
+              const devices = devicesOf(f["Spilles på"]);
+              if (!url || !title || (strict && !devices.length)) return null;
               const slug = `c${issue.number}`;
               ledger.games = ledger.games.filter((g) => g.slug !== slug);
               ledger.games.push({
                 slug, title, url,
                 developer: { name: clean(f["Udvikler"], 60) || issue.user.login, github: issue.user.login },
-                type: clean(f["Type"], 30) || "Andet",
+                type: clean(f["Type"], 30) || "Andet", devices,
                 tagline: clean(f["Kort beskrivelse"], 140),
                 description: clean(f["Beskrivelse"], 2000),
                 cover: httpsUrl(f["Coverbillede"]) || undefined,
@@ -130,8 +133,8 @@ jobs:
             if (context.payload.action === "opened" && labels.includes("nyt-spil")) {
               const login = issue.user.login;
               if (onList(login) && (await oldEnough(login))) {
-                const title = await addGame();
-                if (!title) return reply(`⚠️ Spillet kunne ikke komme på siden: titel og en https-adresse skal være udfyldt. Indsend det gerne igen.\n\n@${owner_} til orientering.`, true);
+                const title = await addGame(true);
+                if (!title) return reply(`⚠️ Spillet kunne ikke komme på siden: titel, en https-adresse og "Spilles på" (pc, mobil eller begge) skal være udfyldt. Indsend det gerne igen.\n\n@${owner_} til orientering.`, true);
                 await reply(`✅ **${title}** er på spilsiden nu – god fornøjelse! Rettelser i dette issue kommer ikke med; indsend en ny version som et nyt issue.\n\n@${owner_} til orientering: et nyt spil er lagt op. Sæt labelen \`afvist\` for at tage det af siden.`, false);
                 return github.rest.issues.lock({ owner, repo, issue_number: issue.number, lock_reason: "resolved" }).catch(() => {});
               }

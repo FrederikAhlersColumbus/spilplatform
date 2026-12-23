@@ -36,6 +36,14 @@ body:
       options: [Strategi, Simulation, Action, Arkade, Puslespil, Eventyr, Sport, Andet]
     validations:
       required: true
+  - type: dropdown
+    id: enheder
+    attributes:
+      label: Spilles på
+      description: Vælg mobil, hvis spillet kan styres med fingre og passer til en telefonskærm. Det vises som mærke på spillet.
+      options: [Pc og mobil, Kun pc, Kun mobil]
+    validations:
+      required: true
   - type: input
     id: tagline
     attributes:

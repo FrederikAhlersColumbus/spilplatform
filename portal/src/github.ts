@@ -20,6 +20,8 @@ export interface CommunityGame {
   title: string;
   developer: { name: string; github: string };
   type: string;
+  /** What it is made to be played on; empty for games from before that was asked. */
+  devices: string[];
   url: string;
   tagline: string;
   description: string;
@@ -59,6 +61,7 @@ function sanitize(raw: unknown): Community {
     return [{
       slug: v.slug, title: str(v.title, 60), url, type: str(v.type, 30) || "Andet",
       developer: { name: str(dev.name, 60) || dev.github, github: str(dev.github, 39) },
+      devices: (Array.isArray(v.devices) ? v.devices : []).filter((d) => d === "mobil" || d === "pc"),
       tagline: str(v.tagline, 140), description: str(v.description, 2000), cover: https(v.cover) || undefined,
       date: str(v.date, 40), issue: Number(v.issue) || undefined,
     }];

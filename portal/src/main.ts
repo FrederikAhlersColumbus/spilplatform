@@ -48,7 +48,7 @@ let community: Community = { ratings: [], games: [] };
 let games: Game[] = [];
 
 const fromCommunity = (c: CommunityGame): Game => ({
-  slug: c.slug, title: c.title, tagline: c.tagline, description: c.description, cover: c.cover, tags: [], type: c.type,
+  slug: c.slug, title: c.title, tagline: c.tagline, description: c.description, cover: c.cover, tags: [], type: c.type, devices: c.devices,
   developer: c.developer, channels: { prod: "live", dev: "live" }, versions: [], url: c.url, issue: c.issue, date: c.date,
 });
 
@@ -368,6 +368,7 @@ function guidePage() {
           <tr><td>Udvikler</td><td>Dit navn, som det skal stå på toplisten. Point går til din GitHub-konto.</td></tr>
           <tr><td>Adresse</td><td>Spillets <code>https://</code>-adresse fra trin 2.</td></tr>
           <tr><td>Type</td><td>Strategi, Simulation, Action, Arkade, Puslespil, Eventyr, Sport eller Andet – bruges til filtrene.</td></tr>
+          <tr><td>Spilles på</td><td>Pc, mobil eller begge – skal vælges og vises som mærke på spillet. Vælg kun mobil, hvis spillet kan styres med fingre og passer til en telefonskærm. Prøv det på din egen telefon først.</td></tr>
           <tr><td>Kort beskrivelse</td><td>Én linje til kortet i biblioteket, højst 140 tegn.</td></tr>
           <tr><td>Beskrivelse</td><td>Hvad går spillet ud på, og hvordan styrer man det? Højst 2000 tegn.</td></tr>
           <tr><td>Coverbillede</td><td>Valgfrit: <code>https://</code>-adresse på et billede i 16:9, fx 1280×720. Læg det samme sted som spillet.</td></tr>
@@ -375,7 +376,7 @@ function guidePage() {
         ${form ? `<p><a class="btn" href="${esc(form)}" target="_blank" rel="noopener">Åbn formularen på GitHub</a></p>` : ""}</div></div>
       <div class="step"><span class="n">5</span><div><h2>Når du har trykket "Submit new issue"</h2>
         <ul>
-          <li>Inden for et minut svarer dommeren i issuet med ✅, og spillet står i biblioteket. Svarer den ⚠️, mangler titel eller adresse – indsend igen.</li>
+          <li>Inden for et minut svarer dommeren i issuet med ✅, og spillet står i biblioteket. Svarer den ⚠️, mangler titel, adresse eller valget af pc og mobil – indsend igen.</li>
           <li><b>Opdatér spillet ved at opdatere det på din adresse.</b> Spilsiden viser altid den nyeste version, og dine stemmer bliver.</li>
           <li>Rettelser i issuet bagefter tæller ikke. Skal titel eller tekst ændres, så indsend et nyt issue – men så starter det forfra uden stemmer, så skriv til Frederik i stedet, hvis det bare er en tekst.</li>
           <li>Frederik får besked om alle nye spil og kan tage et spil af siden.</li>

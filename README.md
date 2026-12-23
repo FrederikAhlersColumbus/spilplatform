@@ -1,4 +1,6 @@
-# Spilplatform
+# Tinker Arcade
+
+Platformen hed før Spilplatform. Repoet, adressen og beskeden `spilplatform:exit` beholder det gamle navn, så links og spil bliver ved med at virke.
 
 Min egen lille "Steam": et katalog over mine spil, som kan spilles direkte i browseren.
 Hostes gratis på **GitHub Pages**. Hvert spil udgives i faste versioner med to kanaler:
@@ -58,7 +60,7 @@ skriver resultatet i `ledger.json` på grenen **`data`** – den eneste kilde, p
   kontoen er mindst 30 dage gammel og ikke spærret i **`voters.json`**, spillet findes og ikke er ens eget. Stemmen gemmes,
   som den var ved oprettelsen; issuet lukkes og låses. Rettelser bagefter tæller ikke. Den nyeste stemme pr.
   person pr. spil gælder. Du (admin) kan stryge en stemme med labelen `afvist` på dens issue.
-- **Tilføj dit spil** (formularen `nyt-spil.yml`): fra en tilladt konto kommer det **straks** på siden
+- **Tilføj dit spil** (formularen `nyt-spil.yml`): man skal vælge, om spillet er til pc, mobil eller begge, og det vises som mærke. Fra en tilladt konto kommer det **straks** på siden
   (teksten ved oprettelsen gemmes, issuet låses). Fra andre venter det, til **du** (admin) sætter labelen `godkendt`.
   Labelen `afvist` tager et spil af siden. Andre, der sætter labelerne, får dem fjernet. Dommeren nævner dig
   (`@ejeren`) i issuet, så GitHub sender dig en mail. Spillet kører i en sandkasse-ramme.
