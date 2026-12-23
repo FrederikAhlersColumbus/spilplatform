@@ -32,14 +32,13 @@
         <a class="back" href="#/">← Library</a>
         <h1>${D(e.title)}</h1>
         <p class="tagline">${D(e.tagline)}</p>
+        ${e.url||i?`<a class="play" href="#/spil/${e.slug}/spil">▶ Play now</a>`:`<p class="soon-note">${A?`Not published on ${N[t]} yet.${e.channels[a]?` Switch to ${N[a]} to play version ${D(e.channels[a])}.`:``}`:`Coming soon.`}</p>`}
         <p class="by">by <b>${D(x(e.developer))}</b></p>
         <div class="meta">${y(e)}<span class="tag type">${D(e.type||`Other`)}</span>${e.tags.filter(t=>t!==e.type).map(e=>`<span class="tag">${D(e)}</span>`).join(``)}</div>
         <div class="rating">${E(n.avg,n.votes.length)}
           ${r?`<a class="rate" href="${D(l(r,e.slug,e.title))}" target="_blank" rel="noopener">★ Rate this game</a>`:``}</div>
         <p class="desc">${D(e.description)}</p>
-        ${e.url?`<a class="play" href="#/spil/${e.slug}/spil">▶ Play now</a>
-             <p class="muted small">A game by a colleague · <a href="${D(e.url)}" target="_blank" rel="noopener">open in a new window</a></p>`:i?`<a class="play" href="#/spil/${e.slug}/spil">▶ Play now</a>
-             <p class="muted">Version ${D(i)}${A?` ${P(t)}${e.channels[a]&&e.channels[a]!==i?` · ${N[a]}: ${D(e.channels[a])}`:``}`:``}</p>`:`<p class="soon-note">${A?`Not published on ${N[t]} yet.${e.channels[a]?` Switch to ${N[a]} to play version ${D(e.channels[a])}.`:``}`:`Coming soon.`}</p>`}
+        ${e.url?`<p class="muted small">A game by a colleague · <a href="${D(e.url)}" target="_blank" rel="noopener">open in a new window</a></p>`:i?`<p class="muted">Version ${D(i)}${A?` ${P(t)}${e.channels[a]&&e.channels[a]!==i?` · ${N[a]}: ${D(e.channels[a])}`:``}`:``}</p>`:``}
         <p class="muted small">Your progress is saved in this browser.${A&&!e.url?` ${N.prod} and ${N.dev} keep separate saved games.`:``}</p>
       </div>
     </section>

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T14:39:21.164Z",
+  "updated": "2026-12-23T15:32:59.968Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.3",
-        "prod": "0.3.3"
+        "dev": "0.3.4",
+        "prod": "0.3.4"
       },
       "versions": [
+        {
+          "version": "0.3.4",
+          "date": "2026-12-23T15:32:57.925Z",
+          "notes": "New sound: music that follows the danger, heavier blows, fuller voices, and a mine that echoes."
+        },
         {
           "version": "0.3.3",
           "date": "2026-12-23T14:39:18.993Z",
