@@ -283,10 +283,18 @@ function playPage(g: Game) {
         <span class="spacer"></span>
         <button id="fullscreen" title="Full screen">⛶ Full screen</button>
       </div>
+      <button id="unfill" aria-label="Show the menu bar" title="Show the menu bar">›</button>
       <iframe id="game-frame" src="${esc(src)}" title="${esc(g.title)}" allow="fullscreen; autoplay"
         ${g.url ? `sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"` : ""}></iframe>
     </div>`;
-  document.getElementById("fullscreen")!.onclick = () => document.getElementById("game-frame")!.requestFullscreen?.();
+  // iPhones have no full screen for ordinary pages: there the game takes over the whole page instead.
+  const player = app.querySelector<HTMLElement>(".player")!, frame = document.getElementById("game-frame")!;
+  const fill = (on: boolean) => player.classList.toggle("filled", on);
+  document.getElementById("fullscreen")!.onclick = () => {
+    if (!frame.requestFullscreen) return fill(true);
+    frame.requestFullscreen().catch(() => fill(true));
+  };
+  document.getElementById("unfill")!.onclick = () => fill(false);
 }
 
 // ---- The leaderboard ----------------------------------------------------------------------------------------

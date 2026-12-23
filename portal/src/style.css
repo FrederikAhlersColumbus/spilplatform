@@ -84,6 +84,10 @@ body.playing #top { display: none; }
 .player { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
 .player-bar { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: #0d1214; border-bottom: 1px solid var(--line); }
 .player-bar button { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; }
+.player { position: relative; }
+/* Filled: the bar is gone, and a small tab at the left edge brings it back (the games keep their own buttons at the top and bottom). */
+#unfill { display: none; position: absolute; left: 0; top: 42%; z-index: 1; width: 24px; height: 60px; padding: 0; font-size: 18px; color: #fff; background: rgba(13, 18, 20, .7); border: 1px solid var(--line); border-left: 0; border-radius: 0 10px 10px 0; }
+.player.filled .player-bar { display: none; } .player.filled #unfill { display: block; }
 .player iframe { flex: 1; border: 0; width: 100%; background: #000; }
 
 @media (max-width: 800px) {
