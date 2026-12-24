@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T08:13:15.070Z",
+  "updated": "2026-12-24T12:05:02.188Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.9",
-        "prod": "0.3.9"
+        "dev": "0.3.10",
+        "prod": "0.3.10"
       },
       "versions": [
+        {
+          "version": "0.3.10",
+          "date": "2026-12-24T12:05:01.118Z",
+          "notes": "Monsters are easier to see in the dark, with a glowing edge, a red ring and their health above their heads. The smith can now reforge every weapon: a hero's own three times, any other twice."
+        },
         {
           "version": "0.3.9",
           "date": "2026-12-24T08:13:13.898Z",
