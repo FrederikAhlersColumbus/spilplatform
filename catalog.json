@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:13:24.003Z",
+  "updated": "2026-12-24T07:29:30.452Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.7",
-        "prod": "0.3.7"
+        "dev": "0.3.8",
+        "prod": "0.3.8"
       },
       "versions": [
+        {
+          "version": "0.3.8",
+          "date": "2026-12-24T07:29:28.331Z",
+          "notes": "A new opening that plays by itself, with all four heroes and more than a few secrets. The miners' crest now runs through the whole story."
+        },
         {
           "version": "0.3.7",
           "date": "2026-12-24T07:13:23.060Z",
