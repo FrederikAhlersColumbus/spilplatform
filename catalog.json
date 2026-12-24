@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T07:04:50.894Z",
+  "updated": "2026-12-24T07:13:24.003Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.6",
-        "prod": "0.3.6"
+        "dev": "0.3.7",
+        "prod": "0.3.7"
       },
       "versions": [
+        {
+          "version": "0.3.7",
+          "date": "2026-12-24T07:13:23.060Z",
+          "notes": "Something huge now crawls out of the dark at the end of the tunnel in the intro."
+        },
         {
           "version": "0.3.6",
           "date": "2026-12-24T07:04:38.153Z",
