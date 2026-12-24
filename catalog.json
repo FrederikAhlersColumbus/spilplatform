@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T16:45:55.479Z",
+  "updated": "2026-12-24T04:53:00.802Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.4",
-        "prod": "0.3.4"
+        "dev": "0.3.5",
+        "prod": "0.3.5"
       },
       "versions": [
+        {
+          "version": "0.3.5",
+          "date": "2026-12-24T04:52:59.633Z",
+          "notes": "Three difficulty levels and an optional Ironman mode. After a defeat you can try the mission again or go back to town. A third skill tree for every hero. Two-handed weapons or a lighter weapon and shield, plus boots, cloaks, gloves and many new wares at the smith. An event log, furnished caves, water and sand with their own rules, English names, and a fix for missing sound on phones."
+        },
         {
           "version": "0.3.4",
           "date": "2026-12-23T15:32:57.925Z",
