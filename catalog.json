@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T04:53:00.802Z",
+  "updated": "2026-12-24T07:04:50.894Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.5",
-        "prod": "0.3.5"
+        "dev": "0.3.6",
+        "prod": "0.3.6"
       },
       "versions": [
+        {
+          "version": "0.3.6",
+          "date": "2026-12-24T07:04:38.153Z",
+          "notes": "The Shaftmaster is now a horned beast from the deep. The gate can be heard opening, with a faint tune behind it. Medieval music in the menu, and every character speaks with an instrument of their own. Clearer sound in the mine. The top bar no longer overlaps on phones."
+        },
         {
           "version": "0.3.5",
           "date": "2026-12-24T04:52:59.633Z",
