@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T12:05:02.188Z",
+  "updated": "2026-12-25T07:44:09.790Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.10",
-        "prod": "0.3.10"
+        "dev": "0.3.11",
+        "prod": "0.3.11"
       },
       "versions": [
+        {
+          "version": "0.3.11",
+          "date": "2026-12-25T07:44:08.763Z",
+          "notes": "A bigger story with three choices in town that are remembered to the end. Caves with ledges, chasms and bridges, and a look of their own. Locked, gated and double doors. Sight shows who a hero can hit. Choose who Elian heals. New mountain music, and less memory used on phones."
+        },
         {
           "version": "0.3.10",
           "date": "2026-12-24T12:05:01.118Z",
