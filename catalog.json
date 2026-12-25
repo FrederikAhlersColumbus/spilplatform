@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T10:58:09.989Z",
+  "updated": "2026-12-25T12:21:39.529Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.12",
-        "prod": "0.3.12"
+        "dev": "0.3.13",
+        "prod": "0.3.13"
       },
       "versions": [
+        {
+          "version": "0.3.13",
+          "date": "2026-12-25T12:21:38.442Z",
+          "notes": "Dice now fit the screen in rows, and every star and cross sits on its own die. Choosing a skill shows each number only once, so you can see the fight. Your chosen hero turns to face you on the Gear page, and the smithy's buttons are the same size."
+        },
         {
           "version": "0.3.12",
           "date": "2026-12-25T10:58:08.980Z",
