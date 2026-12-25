@@ -3,6 +3,7 @@
 // publish/promote tools); colleagues' games and all ratings come from the repository's GitHub issues.
 
 import { keepFresh } from "./fresh";
+import { lend, startsGame, takeBack } from "./sound";
 import { Community, CommunityGame, Rating, STARS, issueUrl, loadCommunity, rateUrl, submitUrl } from "./github";
 
 type Channel = "prod" | "dev";
@@ -415,6 +416,7 @@ function track(path: string, title?: string, event = false) {
 
 function route() {
   document.body.classList.remove("playing");
+  if (!startsGame(location.hash)) takeBack();
   const [path, query = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const parts = path.split("/").filter(Boolean);
   track(`/${path}`);
@@ -456,6 +458,7 @@ async function start() {
   community = await loadCommunity(repo);
   games = [...catalog.games, ...community.games.map(fromCommunity)];
   computeScores();
+  document.addEventListener("click", (e) => { if (startsGame((e.target as Element).closest?.("a")?.getAttribute("href"))) lend(); }, { capture: true });
   window.addEventListener("hashchange", () => { route(); if (location.hash.startsWith("#/spil/")) scrollTo(0, 0); });
   // A game asks to go back to the menu (its own "Back to menu"): show the game's page again.
   window.addEventListener("message", (e) => {

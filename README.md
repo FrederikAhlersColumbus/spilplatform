@@ -51,6 +51,9 @@ npm run deploy                                          # put site/ on GitHub Pa
 The game runs in an iframe with `?channel=dev|prod`. If the game wants a "Back to menu" button, it sends
 `window.parent.postMessage({ type: "spilplatform:exit" }, "*")`, and the platform shows the game's page again.
 
+Phones only allow sound after a press inside the game's own frame. The press on **Play now** therefore starts an
+`AudioContext`, and games published here may use it: `window.parent.arcadeAudio` (it is closed when the player leaves).
+
 ## The competition: colleagues' games, ratings and leaderboard
 
 No server: colleagues use GitHub forms, a **referee** (the workflow `konkurrence.yml`) checks them and writes
