@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T07:44:09.790Z",
+  "updated": "2026-12-25T10:58:09.989Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.11",
-        "prod": "0.3.11"
+        "dev": "0.3.12",
+        "prod": "0.3.12"
       },
       "versions": [
+        {
+          "version": "0.3.12",
+          "date": "2026-12-25T10:58:08.980Z",
+          "notes": "Six new monsters: Cinder Wolf, Pit Cyclops, Shaft Bat, Rock Worm, Chest Biter and Tar Blob. Fourteen new items: six for the belt, a new weapon for each hero and four keepsakes found through the story. The game is also smaller to download."
+        },
         {
           "version": "0.3.11",
           "date": "2026-12-25T07:44:08.763Z",
