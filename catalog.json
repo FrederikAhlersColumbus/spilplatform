@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T12:21:39.529Z",
+  "updated": "2026-12-25T20:09:43.503Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.13",
-        "prod": "0.3.13"
+        "dev": "0.3.14",
+        "prod": "0.3.14"
       },
       "versions": [
+        {
+          "version": "0.3.14",
+          "date": "2026-12-25T20:09:42.494Z",
+          "notes": "Pitch Dark is much harder: from the third mission, three heroes meet tougher monsters, unrest rises faster and every echo calls another monster. Name tags are now brass tallies."
+        },
         {
           "version": "0.3.13",
           "date": "2026-12-25T12:21:38.442Z",
