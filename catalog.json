@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:09:43.503Z",
+  "updated": "2026-12-25T20:29:35.772Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.14",
-        "prod": "0.3.14"
+        "dev": "0.3.15",
+        "prod": "0.3.15"
       },
       "versions": [
+        {
+          "version": "0.3.15",
+          "date": "2026-12-25T20:29:34.704Z",
+          "notes": "More room for the map on phones: an info sign on each hero replaces the Card buttons, and the action panel is lower."
+        },
         {
           "version": "0.3.14",
           "date": "2026-12-25T20:09:42.494Z",
