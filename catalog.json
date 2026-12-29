@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T20:49:41.182Z",
+  "updated": "2026-12-29T10:36:18.777Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.16",
-        "prod": "0.3.16"
+        "dev": "0.3.17",
+        "prod": "0.3.17"
       },
       "versions": [
+        {
+          "version": "0.3.17",
+          "date": "2026-12-29T10:36:17.707Z",
+          "notes": "Faces and colours no longer go missing on phones: they now get small pictures from the start and use far less memory. Stairs look like stairs, and the rings on them can be seen. Tap for sound no longer shows when the sound is already playing."
+        },
         {
           "version": "0.3.16",
           "date": "2026-12-25T20:49:38.945Z",
