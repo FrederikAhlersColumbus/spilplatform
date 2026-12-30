@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T12:28:35.382Z",
+  "updated": "2026-12-30T13:27:11.853Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.20",
-        "prod": "0.3.20"
+        "dev": "0.3.21",
+        "prod": "0.3.21"
       },
       "versions": [
+        {
+          "version": "0.3.21",
+          "date": "2026-12-30T13:27:10.911Z",
+          "notes": "The rulebook shows pictures, prices, starting gear and filters. Weapons are marked one hand or two. Calmer escape runs with props, loose stones and short cuts. Faces on the end screen and less glitter on late gear."
+        },
         {
           "version": "0.3.20",
           "date": "2026-12-30T12:28:34.455Z",
