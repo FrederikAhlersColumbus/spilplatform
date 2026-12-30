@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T09:36:09.860Z",
+  "updated": "2026-12-30T12:28:35.382Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.19",
-        "prod": "0.3.19"
+        "dev": "0.3.20",
+        "prod": "0.3.20"
       },
       "versions": [
+        {
+          "version": "0.3.20",
+          "date": "2026-12-30T12:28:34.455Z",
+          "notes": "Three long caves where you must run before the roof falls in: The Long Gallery, The Forgetting Way and The Last Stair. The Inn now has the same hero buttons as Gear."
+        },
         {
           "version": "0.3.19",
           "date": "2026-12-30T09:36:08.962Z",
