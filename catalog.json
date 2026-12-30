@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T13:27:11.853Z",
+  "updated": "2026-12-30T17:07:52.437Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.21",
-        "prod": "0.3.21"
+        "dev": "0.3.22",
+        "prod": "0.3.22"
       },
       "versions": [
+        {
+          "version": "0.3.22",
+          "date": "2026-12-30T17:07:51.516Z",
+          "notes": "The rulebook shows a picture of every monster and whether it fights up close or at range."
+        },
         {
           "version": "0.3.21",
           "date": "2026-12-30T13:27:10.911Z",
