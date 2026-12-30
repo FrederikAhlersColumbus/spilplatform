@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:41:58.538Z",
+  "updated": "2026-12-30T09:36:09.860Z",
   "games": [
     {
       "slug": "bondegaarden",
@@ -243,10 +243,15 @@
     {
       "slug": "askedybet",
       "channels": {
-        "dev": "0.3.18",
-        "prod": "0.3.18"
+        "dev": "0.3.19",
+        "prod": "0.3.19"
       },
       "versions": [
+        {
+          "version": "0.3.19",
+          "date": "2026-12-30T09:36:08.962Z",
+          "notes": "Pitch Dark grows harder the deeper you go, and monsters hunt the weakest hero. 30 new items. Tap an effect icon to see what it means."
+        },
         {
           "version": "0.3.18",
           "date": "2026-12-29T21:41:57.504Z",
